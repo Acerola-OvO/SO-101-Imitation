@@ -1,0 +1,15 @@
+# Python 3.12; recorded evaluation versions, not a complete platform lockfile.
+# Use an isolated environment; keep DP validation and test in the same environment.
+# CUDA wheels/drivers must be selected for the evaluation machine separately.
+lerobot[dataset,diffusion,smolvla]==0.6.1
+torch==2.11.0
+torchvision==0.26.0
+diffusers==0.39.0
+transformers==5.5.4
+av==15.1.0
+huggingface-hub==1.30.0
+safetensors==0.8.0
+pyarrow==25.0.1
+accelerate==1.14.0
+num2words==0.5.14
+draccus==0.11.6

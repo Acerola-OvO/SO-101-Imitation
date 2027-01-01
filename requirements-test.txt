@@ -1,0 +1,16 @@
+# Python 3.12, no-hardware software checks. Not a CUDA evaluation lockfile.
+# Versions follow the project's installed 0.6.1 environment. Transitive deps
+# remain constrained by LeRobot; pip check + the full suite validate resolution.
+# On Linux install the CPU torch/torchvision wheels first (see SOFTWARE_CHECKS.md).
+lerobot[dataset,training,diffusion]==0.6.1
+torch==2.11.0
+torchvision==0.26.0
+numpy==2.2.6
+pandas==2.3.3
+pyarrow==25.0.1
+av==15.1.0
+datasets==4.8.5
+diffusers==0.39.0
+huggingface-hub==1.30.0
+safetensors==0.8.0
+-r requirements-training-report.txt

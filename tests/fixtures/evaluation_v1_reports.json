@@ -1,0 +1,129 @@
+{
+  "description": "Synthetic v1 report output captured before C; not experimental results. Empty DP episode seed and inherited Smol seed are intentional compatibility cases. Snapshots preserve original UTF-8 bytes including CSV CRLF.",
+  "result": {
+    "complete": true,
+    "protocol": {
+      "scope": "validation"
+    },
+    "selection": {
+      "step": 50000
+    },
+    "results": [
+      {
+        "step": 50000,
+        "seeds": [
+          {
+            "seed": 7,
+            "overall": {
+              "frames": 3,
+              "valid_action_pairs": 5,
+              "denoising_loss": 0.25,
+              "flow_matching_loss": 0.5,
+              "normalized_mae": 0.1,
+              "gripper_mae": 2.0,
+              "opening_action_pairs": 0,
+              "opening_gripper_mae": null,
+              "opening_gripper_signed_error": null,
+              "batch_inference_seconds_mean": 0.01,
+              "batch_inference_seconds_p95": 0.02
+            },
+            "episodes": [
+              {
+                "frames": 3,
+                "valid_action_pairs": 5,
+                "denoising_loss": 0.25,
+                "flow_matching_loss": 0.5,
+                "normalized_mae": 0.1,
+                "gripper_mae": 2.0,
+                "opening_action_pairs": 0,
+                "opening_gripper_mae": null,
+                "opening_gripper_signed_error": null,
+                "batch_inference_seconds_mean": 0.01,
+                "batch_inference_seconds_p95": 0.02,
+                "episode_id": 14
+              },
+              {
+                "frames": 3,
+                "valid_action_pairs": 5,
+                "denoising_loss": 0.25,
+                "flow_matching_loss": 0.5,
+                "normalized_mae": 0.1,
+                "gripper_mae": 2.0,
+                "opening_action_pairs": 0,
+                "opening_gripper_mae": null,
+                "opening_gripper_signed_error": null,
+                "batch_inference_seconds_mean": 0.01,
+                "batch_inference_seconds_p95": 0.02,
+                "episode_id": 46,
+                "seed": 7
+              }
+            ]
+          },
+          {
+            "seed": 8,
+            "overall": {
+              "frames": 3,
+              "valid_action_pairs": 5,
+              "denoising_loss": 0.25,
+              "flow_matching_loss": 0.5,
+              "normalized_mae": 0.1,
+              "gripper_mae": 2.0,
+              "opening_action_pairs": 0,
+              "opening_gripper_mae": null,
+              "opening_gripper_signed_error": null,
+              "batch_inference_seconds_mean": 0.01,
+              "batch_inference_seconds_p95": 0.02
+            },
+            "episodes": [
+              {
+                "frames": 3,
+                "valid_action_pairs": 5,
+                "denoising_loss": 0.25,
+                "flow_matching_loss": 0.5,
+                "normalized_mae": 0.1,
+                "gripper_mae": 2.0,
+                "opening_action_pairs": 0,
+                "opening_gripper_mae": null,
+                "opening_gripper_signed_error": null,
+                "batch_inference_seconds_mean": 0.01,
+                "batch_inference_seconds_p95": 0.02,
+                "episode_id": 14
+              },
+              {
+                "frames": 3,
+                "valid_action_pairs": 5,
+                "denoising_loss": 0.25,
+                "flow_matching_loss": 0.5,
+                "normalized_mae": 0.1,
+                "gripper_mae": 2.0,
+                "opening_action_pairs": 0,
+                "opening_gripper_mae": null,
+                "opening_gripper_signed_error": null,
+                "batch_inference_seconds_mean": 0.01,
+                "batch_inference_seconds_p95": 0.02,
+                "episode_id": 46,
+                "seed": 8
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "outputs": {
+    "dp_validation": {
+      "metrics.csv": "checkpoint_step,seed,scope,episode_id,frames,denoising_loss,normalized_mae,gripper_mae,opening_action_pairs,opening_gripper_mae,opening_gripper_signed_error,batch_inference_seconds_mean,batch_inference_seconds_p95\r\n50000,7,overall,,3,0.25,0.1,2.0,0,,,0.01,0.02\r\n50000,,episode,14,3,0.25,0.1,2.0,0,,,0.01,0.02\r\n50000,7,episode,46,3,0.25,0.1,2.0,0,,,0.01,0.02\r\n50000,8,overall,,3,0.25,0.1,2.0,0,,,0.01,0.02\r\n50000,,episode,14,3,0.25,0.1,2.0,0,,,0.01,0.02\r\n50000,8,episode,46,3,0.25,0.1,2.0,0,,,0.01,0.02\r\n",
+      "metrics.json": "{\n  \"complete\": true,\n  \"protocol\": {\n    \"scope\": \"validation\"\n  },\n  \"selection\": {\n    \"step\": 50000\n  },\n  \"results\": [\n    {\n      \"step\": 50000,\n      \"seeds\": [\n        {\n          \"seed\": 7,\n          \"overall\": {\n            \"frames\": 3,\n            \"valid_action_pairs\": 5,\n            \"denoising_loss\": 0.25,\n            \"flow_matching_loss\": 0.5,\n            \"normalized_mae\": 0.1,\n            \"gripper_mae\": 2.0,\n            \"opening_action_pairs\": 0,\n            \"opening_gripper_mae\": null,\n            \"opening_gripper_signed_error\": null,\n            \"batch_inference_seconds_mean\": 0.01,\n            \"batch_inference_seconds_p95\": 0.02\n          },\n          \"episodes\": [\n            {\n              \"frames\": 3,\n              \"valid_action_pairs\": 5,\n              \"denoising_loss\": 0.25,\n              \"flow_matching_loss\": 0.5,\n              \"normalized_mae\": 0.1,\n              \"gripper_mae\": 2.0,\n              \"opening_action_pairs\": 0,\n              \"opening_gripper_mae\": null,\n              \"opening_gripper_signed_error\": null,\n              \"batch_inference_seconds_mean\": 0.01,\n              \"batch_inference_seconds_p95\": 0.02,\n              \"episode_id\": 14\n            },\n            {\n              \"frames\": 3,\n              \"valid_action_pairs\": 5,\n              \"denoising_loss\": 0.25,\n              \"flow_matching_loss\": 0.5,\n              \"normalized_mae\": 0.1,\n              \"gripper_mae\": 2.0,\n              \"opening_action_pairs\": 0,\n              \"opening_gripper_mae\": null,\n              \"opening_gripper_signed_error\": null,\n              \"batch_inference_seconds_mean\": 0.01,\n              \"batch_inference_seconds_p95\": 0.02,\n              \"episode_id\": 46,\n              \"seed\": 7\n            }\n          ]\n        },\n        {\n          \"seed\": 8,\n          \"overall\": {\n            \"frames\": 3,\n            \"valid_action_pairs\": 5,\n            \"denoising_loss\": 0.25,\n            \"flow_matching_loss\": 0.5,\n            \"normalized_mae\": 0.1,\n            \"gripper_mae\": 2.0,\n            \"opening_action_pairs\": 0,\n            \"opening_gripper_mae\": null,\n            \"opening_gripper_signed_error\": null,\n            \"batch_inference_seconds_mean\": 0.01,\n            \"batch_inference_seconds_p95\": 0.02\n          },\n          \"episodes\": [\n            {\n              \"frames\": 3,\n              \"valid_action_pairs\": 5,\n              \"denoising_loss\": 0.25,\n              \"flow_matching_loss\": 0.5,\n              \"normalized_mae\": 0.1,\n              \"gripper_mae\": 2.0,\n              \"opening_action_pairs\": 0,\n              \"opening_gripper_mae\": null,\n              \"opening_gripper_signed_error\": null,\n              \"batch_inference_seconds_mean\": 0.01,\n              \"batch_inference_seconds_p95\": 0.02,\n              \"episode_id\": 14\n            },\n            {\n              \"frames\": 3,\n              \"valid_action_pairs\": 5,\n              \"denoising_loss\": 0.25,\n              \"flow_matching_loss\": 0.5,\n              \"normalized_mae\": 0.1,\n              \"gripper_mae\": 2.0,\n              \"opening_action_pairs\": 0,\n              \"opening_gripper_mae\": null,\n              \"opening_gripper_signed_error\": null,\n              \"batch_inference_seconds_mean\": 0.01,\n              \"batch_inference_seconds_p95\": 0.02,\n              \"episode_id\": 46,\n              \"seed\": 8\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+      "report.md": "# DP 离线验证集评估\n\n所有请求条件均全帧覆盖：True\n\n这是示范观察条件下的开环动作误差，不是闭环成功率，也未使用最终测试集。\n\n| Checkpoint | 去噪 loss（种子均值） | 范围归一化 MAE（均值 ± SD） | 夹爪 MAE |\n|---|---:|---:|---:|\n| 50000 | 0.250000 | 0.100000 ± 0.000000 | 2.0000 |\n\n- MAE 原始单位是录制数据中的 action 单位，不是毫米或物体位姿误差。\n- 范围归一化 MAE = 各维绝对误差 / 训练集各维 max-min，然后对有效动作对与维度取平均。\n- 排除补齐未来；初始观察按 LeRobot 重复首帧。重叠窗口会重复计入同一未来帧。\n- 打开阶段：示范夹爪相邻指令增加达到固定阈值；包含所有打开动作，不自动判定 B 点释放。\n- 打开阶段 signed error = 预测 - 示范；负值表示预测开口小于示范。\n- 去噪 loss 保留模型原有 padding 设置，因此与屏蔽补齐后的动作误差是不同指标。\n- 耗时为服务器批量模型采样（含编码、100 次去噪），不含解码/处理器，不等于 Mac 单步控制延迟。\n- seeds 的 SD 为总体标准差（ddof=0），不是置信区间。不要据此宣称实机模型最优。\n"
+    },
+    "dp_test": {
+      "metrics.csv": "checkpoint_step,seed,scope,episode_id,frames,valid_action_pairs,denoising_loss,normalized_mae,gripper_mae,opening_action_pairs,opening_gripper_mae,opening_gripper_signed_error,batch_inference_seconds_mean,batch_inference_seconds_p95\r\n50000,7,overall,,3,5,0.25,0.1,2.0,0,,,0.01,0.02\r\n50000,,episode,14,3,5,0.25,0.1,2.0,0,,,0.01,0.02\r\n50000,7,episode,46,3,5,0.25,0.1,2.0,0,,,0.01,0.02\r\n50000,8,overall,,3,5,0.25,0.1,2.0,0,,,0.01,0.02\r\n50000,,episode,14,3,5,0.25,0.1,2.0,0,,,0.01,0.02\r\n50000,8,episode,46,3,5,0.25,0.1,2.0,0,,,0.01,0.02\r\n",
+      "metrics.json": "{\n  \"complete\": true,\n  \"protocol\": {\n    \"scope\": \"validation\"\n  },\n  \"selection\": {\n    \"step\": 50000\n  },\n  \"results\": [\n    {\n      \"step\": 50000,\n      \"seeds\": [\n        {\n          \"seed\": 7,\n          \"overall\": {\n            \"frames\": 3,\n            \"valid_action_pairs\": 5,\n            \"denoising_loss\": 0.25,\n            \"flow_matching_loss\": 0.5,\n            \"normalized_mae\": 0.1,\n            \"gripper_mae\": 2.0,\n            \"opening_action_pairs\": 0,\n            \"opening_gripper_mae\": null,\n            \"opening_gripper_signed_error\": null,\n            \"batch_inference_seconds_mean\": 0.01,\n            \"batch_inference_seconds_p95\": 0.02\n          },\n          \"episodes\": [\n            {\n              \"frames\": 3,\n              \"valid_action_pairs\": 5,\n              \"denoising_loss\": 0.25,\n              \"flow_matching_loss\": 0.5,\n              \"normalized_mae\": 0.1,\n              \"gripper_mae\": 2.0,\n              \"opening_action_pairs\": 0,\n              \"opening_gripper_mae\": null,\n              \"opening_gripper_signed_error\": null,\n              \"batch_inference_seconds_mean\": 0.01,\n              \"batch_inference_seconds_p95\": 0.02,\n              \"episode_id\": 14\n            },\n            {\n              \"frames\": 3,\n              \"valid_action_pairs\": 5,\n              \"denoising_loss\": 0.25,\n              \"flow_matching_loss\": 0.5,\n              \"normalized_mae\": 0.1,\n              \"gripper_mae\": 2.0,\n              \"opening_action_pairs\": 0,\n              \"opening_gripper_mae\": null,\n              \"opening_gripper_signed_error\": null,\n              \"batch_inference_seconds_mean\": 0.01,\n              \"batch_inference_seconds_p95\": 0.02,\n              \"episode_id\": 46,\n              \"seed\": 7\n            }\n          ]\n        },\n        {\n          \"seed\": 8,\n          \"overall\": {\n            \"frames\": 3,\n            \"valid_action_pairs\": 5,\n            \"denoising_loss\": 0.25,\n            \"flow_matching_loss\": 0.5,\n            \"normalized_mae\": 0.1,\n            \"gripper_mae\": 2.0,\n            \"opening_action_pairs\": 0,\n            \"opening_gripper_mae\": null,\n            \"opening_gripper_signed_error\": null,\n            \"batch_inference_seconds_mean\": 0.01,\n            \"batch_inference_seconds_p95\": 0.02\n          },\n          \"episodes\": [\n            {\n              \"frames\": 3,\n              \"valid_action_pairs\": 5,\n              \"denoising_loss\": 0.25,\n              \"flow_matching_loss\": 0.5,\n              \"normalized_mae\": 0.1,\n              \"gripper_mae\": 2.0,\n              \"opening_action_pairs\": 0,\n              \"opening_gripper_mae\": null,\n              \"opening_gripper_signed_error\": null,\n              \"batch_inference_seconds_mean\": 0.01,\n              \"batch_inference_seconds_p95\": 0.02,\n              \"episode_id\": 14\n            },\n            {\n              \"frames\": 3,\n              \"valid_action_pairs\": 5,\n              \"denoising_loss\": 0.25,\n              \"flow_matching_loss\": 0.5,\n              \"normalized_mae\": 0.1,\n              \"gripper_mae\": 2.0,\n              \"opening_action_pairs\": 0,\n              \"opening_gripper_mae\": null,\n              \"opening_gripper_signed_error\": null,\n              \"batch_inference_seconds_mean\": 0.01,\n              \"batch_inference_seconds_p95\": 0.02,\n              \"episode_id\": 46,\n              \"seed\": 8\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+      "report.md": "# DP 最终离线测试\n\n完整覆盖与原始预测核验：True\n\n验证集冻结选择：50000 updates。测试集不参与选模。\n\n示范观测条件下的开环动作误差，不是闭环任务成功率。\n\n| 指标 | 三采样种子均值 ± 总体 SD |\n|---|---:|\n| denoising_loss | 0.250000000 ± 0.000000000 |\n| normalized_mae | 0.100000000 ± 0.000000000 |\n| gripper_mae | 2.000000000 ± 0.000000000 |\n| opening_gripper_mae | N/A（存在不适用值） |\n| opening_gripper_signed_error | N/A（存在不适用值） |\n| batch_inference_seconds_mean | 0.010000000 ± 0.000000000 |\n| batch_inference_seconds_p95 | 0.020000000 ± 0.000000000 |\n\n- DDPM100，horizon=16、n_obs_steps=2、n_action_steps=8；全部观测 stride=1。\n- 动作误差排除未来 padding；去噪 loss 沿用训练配置，不屏蔽 padding。\n- Opening 为示范夹爪指令增量 ≥1；signed=预测−示范，负值表示开口偏小。\n- MAE 单位为录制 action 单位，不是毫米；重叠窗口不是独立任务试验。\n- 服务器 batch=8 采样耗时，不是 Mac 单步推理或完整控制循环延迟。\n- 三种子 SD 不是置信区间或跨训练种子泛化误差。\n"
+    },
+    "smolvla": {
+      "metrics.csv": "checkpoint_step,seed,scope,episode_id,frames,valid_action_pairs,flow_matching_loss,normalized_mae,gripper_mae,opening_action_pairs,opening_gripper_mae,opening_gripper_signed_error,batch_inference_seconds_mean,batch_inference_seconds_p95\r\n50000,7,overall,,3,5,0.5,0.1,2.0,0,,,0.01,0.02\r\n50000,7,episode,14,3,5,0.5,0.1,2.0,0,,,0.01,0.02\r\n50000,7,episode,46,3,5,0.5,0.1,2.0,0,,,0.01,0.02\r\n50000,8,overall,,3,5,0.5,0.1,2.0,0,,,0.01,0.02\r\n50000,8,episode,14,3,5,0.5,0.1,2.0,0,,,0.01,0.02\r\n50000,8,episode,46,3,5,0.5,0.1,2.0,0,,,0.01,0.02\r\n",
+      "report.md": "# SmolVLA offline validation\n\n开环示范观测条件下的动作误差，不是闭环成功率。\n\n| Step | Flow loss | Full-50 range-normalized MAE (mean ± SD) | Gripper MAE |\n|---:|---:|---:|---:|\n| 50000 | 0.500000 | 0.100000 ± 0.000000 | 2.0000 |\n\n- 全部 50 步有效动作对按数量加权；另存第 1 步和前 8 步指标。\n- 排除未来 padding；重叠预测窗口不是独立试验。\n- Opening 是窗口内相邻示范夹爪 action 增加 ≥1；第 0 步不参与，不能自动识别成功释放。\n- Flow loss 按有效动作对加权；与训练时日志窗口/验证批次平均不是同一汇总口径。\n- 三采样种子总体 SD（ddof=0）不是置信区间或跨训练种子误差。\n- CUDA 批量采样耗时不含视频解码/处理器，不等于 Mac 单步控制时延。\n"
+    }
+  }
+}

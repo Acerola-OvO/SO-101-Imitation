@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SO-101 Imitation</title>
+<meta name="description" content="Imitation learning on an SO-101 arm: collecting demonstrations, cleaning the data, training and evaluating three policies, and tests on the real robot." data-t-content="page_about">
+<meta property="og:title" content="SO-101 Imitation">
+<meta property="og:description" content="Imitation learning on an SO-101 arm: collecting demonstrations, cleaning the data, training and evaluating three policies, and tests on the real robot.">
+<meta property="og:image" content="https://acerola-ovo.github.io/SO-101-Imitation/media/drawer_full.jpg">
+<meta property="og:url" content="https://acerola-ovo.github.io/SO-101-Imitation/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Cpath d='M8 24h8M12 24V14l8-5 4 5' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site/style.css">
+<link rel="stylesheet" href="site/bar.css">
+<script src="site/lang.js"></script>
+<script>document.write(`<script src="site/text/${LANG}.js"><\/script>`);</script>
+</head>
+<body>
+<!-- Numbers: results/*.csv, results/*.json, README_zh.md -->
+
+<nav id="top" data-t-aria-label="page_label"><div class="line1">
+  <div class="where"><a class="up" href="/" aria-label="Cheng Xu"><span>Cheng Xu</span></a><a class="brand" href="#home">SO-101 Imitation</a></div>
+  <div class="parts"></div>
+  <div class="side"><div class="langs"></div><a class="git" href="https://github.com/Acerola-OvO/SO-101-Imitation" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a></div>
+</div></nav>
+
+<header class="hero app" id="home">
+  <div class="see window"><video src="media/robot_run.mp4" poster="media/robot_run.jpg" autoplay muted loop playsinline data-t-aria-label="home_label"></video></div>
+  <div class="words inside">
+    <p class="over" data-t="home_p"></p>
+    <h1>SO-101<br>Imitation</h1>
+    <h2 data-t="home_h2"></h2>
+    <p class="say" data-t="home_p2"></p>
+    <p class="links"><a href="#robot" data-t="home_a"></a><a class="thin" href="#data" data-t="home_a2"></a><a class="thin" href="#start" data-t="home_a3"></a></p>
+  </div>
+</header>
+
+<div class="says"><div class="inside">
+  <p data-t="says_p"></p>
+  <dl>
+    <div><dt>30<i> / 36</i></dt><dd data-t="says_dd"></dd></div>
+    <div><dt>12.8<i> s</i></dt><dd data-t="says_dd2"></dd></div>
+  </dl>
+</div></div>
+<div class="facts inside">
+  <div><b data-t="facts_b"></b><span data-t="facts_span"></span></div>
+  <div><b data-t="facts_b2"></b><span data-t="facts_span2"></span></div>
+  <div><b data-t="facts_b3"></b><span data-t="facts_span3"></span></div>
+</div>
+
+<main id="page">
+
+<section id="robot" data-nav="home_a"><div class="beside">
+  <header><p class="no"><b>01</b><i></i><span data-t="home_a"></span></p><h2 data-t="robot_h2"></h2></header>
+  <div class="main"><p class="lede" data-t="robot_p"></p>
+    <dl class="bars" style="margin-top:1.9rem">
+      <div><dt data-t="robot_dt"></dt><dd data-t="robot_dd"></dd></div>
+      <div><dt data-t="robot_dt2"></dt><dd data-t="robot_dd2"></dd></div>
+      <div><dt data-t="robot_dt3"></dt><dd data-t="robot_dd3"></dd></div>
+    </dl>
+    <p class="under" data-t="robot_p2"></p></div>
+</div>
+  <div class="beside sub"><header><h3 data-t="robot_dt2"></h3><p class="focus"><b data-t="robot_b"></b><span data-t="robot_span"></span></p><p class="focus"><b>14.7 s</b><span data-t="robot_span2"></span></p></header><div class="main">
+    <div class="clips">
+      <figure><video src="media/retry_top.mp4" poster="media/retry_top.jpg" muted loop playsinline preload="none" data-play></video><figcaption data-t="robot_figcaption"></figcaption></figure>
+      <figure><video src="media/retry_wrist.mp4" poster="media/retry_wrist.jpg" muted loop playsinline preload="none" data-play></video><figcaption data-t="robot_figcaption2"></figcaption></figure>
+    </div>
+    <p data-t="robot_p3"></p></div></div>
+</section>
+
+<section id="data" data-nav="data_nav"><div class="beside">
+  <header><p class="no"><b>02</b><i></i><span data-t="data_nav"></span></p><h2 data-t="data_h2"></h2></header>
+  <div class="main"><p class="lede" data-t="data_p"></p></div>
+</div>
+  <div class="beside sub"><header><h3 data-t="data_h3"></h3><p class="focus"><b data-t="data_b"></b><span data-t="data_span"></span></p></header><div class="main">
+    <video src="media/box_transfer.mp4" poster="media/box_transfer.jpg" muted loop playsinline preload="none" data-play></video>
+    <p data-t="data_p2"></p></div></div>
+  <div class="beside sub"><header><h3 data-t="data_h32"></h3><p class="focus"><b data-t="data_b2"></b><span data-t="data_span2"></span></p></header><div class="main">
+    <video src="media/drawer_full.mp4" poster="media/drawer_full.jpg" muted loop playsinline preload="none" data-play></video>
+    <p data-t="data_p3"></p></div></div>
+  <div class="beside sub"><header><h3 data-t="data_h33"></h3><p class="focus"><b data-t="data_b2"></b><span data-t="data_span3"></span></p></header><div class="main">
+    <video src="media/drawer_edge.mp4" poster="media/drawer_edge.jpg" muted loop playsinline preload="none" data-play></video>
+    <p data-t="data_p4"></p></div></div>
+</section>
+
+<section id="policies" data-nav="policies_nav"><div class="beside">
+  <header><p class="no"><b>03</b><i></i><span data-t="policies_nav"></span></p><h2 data-t="policies_h2"></h2></header>
+  <div class="main"><p class="lede" style="margin-bottom:2rem" data-t="policies_p"></p>
+    <table class="three">
+      <thead><tr><th></th><th>ACT</th><th>Diffusion Policy</th><th>SmolVLA</th></tr></thead>
+      <tbody>
+        <tr><th data-t="policies_th"></th><td data-t="policies_td"></td><td data-t="policies_td2"></td><td data-t="policies_td3"></td></tr>
+        <tr><th data-t="policies_th2"></th><td data-t="policies_td4"></td><td data-t="policies_td4"></td><td data-t="policies_td5"></td></tr>
+        <tr><th data-t="policies_th3"></th><td>50,000</td><td>50,000</td><td>20,000</td></tr>
+        <tr><th data-t="policies_th4"></th><td data-t="policies_td6"></td><td data-t="policies_td7"></td><td data-t="policies_td8"></td></tr>
+        <tr><th data-t="policies_th5"></th><td data-t="policies_td9"></td><td data-t="policies_td10"></td><td data-t="policies_td11"></td></tr>
+        <tr><th data-t="policies_th6"></th><td data-t="policies_td12"></td><td data-t="policies_td13"></td><td data-t="policies_td14"></td></tr>
+        <tr><th data-t="policies_th7"></th><td data-t="policies_td15"></td><td data-t="policies_td16"></td><td data-t="policies_td17"></td></tr>
+      </tbody>
+    </table>
+    <p class="under" data-t="policies_p2"></p></div>
+</div>
+  <div class="beside sub"><header><h3 data-t="policies_h3"></h3></header><div class="main">
+    <ol class="steps" style="margin-top:0">
+      <li><b data-t="policies_b"></b><span data-t="policies_span"></span></li>
+      <li><b data-t="policies_b2"></b><span data-t="policies_span2"></span></li>
+      <li><b data-t="policies_b3"></b><span data-t="policies_span3"></span></li>
+      <li><b data-t="policies_b4"></b><span data-t="policies_span4"></span></li>
+      <li><b data-t="policies_b5"></b><span data-t="policies_span5"></span></li>
+    </ol></div></div>
+</section>
+
+<section id="start" data-nav="home_a3"><div class="beside">
+  <header><p class="no"><b>04</b><i></i><span data-t="home_a3"></span></p><h2 data-t="home_a3"></h2></header>
+  <div class="main">
+    <h3 data-t="start_h3"></h3>
+<pre>pip install -r requirements-test.txt
+python scripts/run_tests.py</pre>
+    <p class="cap" data-t="start_p"></p>
+    <h3 data-t="start_h32"></h3>
+    <div class="doors">
+      <a href="https://huggingface.co/datasets/Acerola0v0/la-chouti-cleaned" data-t="start_a"></a>
+      <a href="https://huggingface.co/datasets/Acerola0v0/so101_glue_transfer_return_20ep_v1" data-t="start_a2"></a>
+      <a href="https://huggingface.co/datasets/Acerola0v0/so101-eval-v1" data-t="start_a3"></a>
+    </div>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="inside">
+  <h2 data-t="foot_h2"></h2>
+  <p data-t="foot_p"></p>
+  <p data-t="foot_p2"></p>
+</div></footer>
+
+<script src="site/fill.js"></script>
+<script>
+const $$ = (s, e = document) => [...e.querySelectorAll(s)], calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// clips run only while they are in view, the two pictures of one run together
+if (calm) $$("video").forEach(v => { v.autoplay = false; v.pause(); v.controls = true; });
+else { const eye = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => isIntersecting ? v.play().catch(() => {}) : v.pause()), { rootMargin: "80px" }); $$("[data-play]").forEach(v => eye.observe(v)); }
+const [upper, wrist] = $$(".clips video"); upper.addEventListener("timeupdate", () => { if (Math.abs(upper.currentTime - wrist.currentTime) > .12) wrist.currentTime = upper.currentTime; });
+
+// the bar on top, and what comes into sight rises a little
+const all = $$("[data-nav]"), bar = document.querySelector("#top .parts");
+bar.innerHTML = all.map(p => `<a href="#${p.id}">${p.dataset.nav}</a>`).join("");
+const links = $$("a", bar), where = () => { let i = -1; all.forEach((p, k) => { if (p.getBoundingClientRect().top < innerHeight * .4) i = k; });
+  links.forEach((l, k) => { const on = k === i; if (on && !l.classList.contains("here")) bar.scrollLeft = l.offsetLeft - bar.offsetLeft - bar.clientWidth / 2 + l.offsetWidth / 2; l.classList.toggle("here", on); }); };
+addEventListener("scroll", where, { passive: true }); where();
+if (!calm) {
+  document.body.classList.add("moves");
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { rootMargin: "0px 0px -7% 0px" });
+  $$(".beside > *, .facts > *").forEach(e => { e.classList.add("rise"); io.observe(e); });
+}
+</script>
+</body>
+</html>

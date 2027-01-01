@@ -1,0 +1,2304 @@
+{
+  "complete": true,
+  "protocol": {
+    "scope": "validation_only",
+    "validation_ids": [
+      26,
+      32,
+      47,
+      19,
+      43
+    ],
+    "excluded_test_ids": [
+      14,
+      46,
+      40,
+      25,
+      29
+    ],
+    "dataset_root": "outputs/datasets/so101_drawer_edge_grasp_50ep_clean_v2_20260930",
+    "split_sha256": "9e1b1c67b66962163ac9d95fa11306017c96b72c2728d363afc1ffc60beddd56",
+    "steps": [
+      30000,
+      40000,
+      50000
+    ],
+    "seeds": [
+      20260930,
+      20260931,
+      20260932
+    ],
+    "batch_size": 8,
+    "stride": 1,
+    "max_batches_per_episode": 0,
+    "opening_threshold_action_units": 1.0,
+    "policy_config": {
+      "type": "diffusion",
+      "n_obs_steps": 2,
+      "input_features": {
+        "observation.state": {
+          "type": "STATE",
+          "shape": [
+            6
+          ]
+        },
+        "observation.images.wrist": {
+          "type": "VISUAL",
+          "shape": [
+            3,
+            480,
+            640
+          ]
+        },
+        "observation.images.top": {
+          "type": "VISUAL",
+          "shape": [
+            3,
+            480,
+            640
+          ]
+        }
+      },
+      "output_features": {
+        "action": {
+          "type": "ACTION",
+          "shape": [
+            6
+          ]
+        }
+      },
+      "device": "cuda",
+      "use_amp": false,
+      "use_peft": false,
+      "push_to_hub": false,
+      "repo_id": null,
+      "private": null,
+      "tags": null,
+      "license": null,
+      "pretrained_path": null,
+      "pretrained_revision": null,
+      "horizon": 16,
+      "n_action_steps": 8,
+      "normalization_mapping": {
+        "VISUAL": "MEAN_STD",
+        "STATE": "MIN_MAX",
+        "ACTION": "MIN_MAX"
+      },
+      "drop_n_last_frames": 7,
+      "vision_backbone": "resnet18",
+      "resize_shape": null,
+      "crop_ratio": 1.0,
+      "crop_shape": null,
+      "crop_is_random": true,
+      "pretrained_backbone_weights": null,
+      "use_group_norm": true,
+      "spatial_softmax_num_keypoints": 32,
+      "use_separate_rgb_encoder_per_camera": true,
+      "down_dims": [
+        512,
+        1024,
+        2048
+      ],
+      "kernel_size": 5,
+      "n_groups": 8,
+      "diffusion_step_embed_dim": 128,
+      "use_film_scale_modulation": true,
+      "gradient_checkpointing": false,
+      "noise_scheduler_type": "DDPM",
+      "num_train_timesteps": 100,
+      "beta_schedule": "squaredcos_cap_v2",
+      "beta_start": 0.0001,
+      "beta_end": 0.02,
+      "prediction_type": "epsilon",
+      "clip_sample": true,
+      "clip_sample_range": 1.0,
+      "num_inference_steps": 100,
+      "compile_model": false,
+      "compile_mode": "reduce-overhead",
+      "do_mask_loss_for_padding": false,
+      "optimizer_lr": 0.0001,
+      "optimizer_betas": [
+        0.95,
+        0.999
+      ],
+      "optimizer_eps": 1e-08,
+      "optimizer_weight_decay": 1e-06,
+      "scheduler_name": "cosine",
+      "scheduler_warmup_steps": 500
+    },
+    "training_normalizer_sha256": "6441736cf0a2a4e9e7e860c2baba87ecd40805eef85790f3c5281ea60ea3a1bd",
+    "action_names": [
+      "shoulder_pan.pos",
+      "shoulder_lift.pos",
+      "elbow_flex.pos",
+      "wrist_flex.pos",
+      "wrist_roll.pos",
+      "gripper.pos"
+    ],
+    "action_ranges": [
+      55.03296661376953,
+      143.91207885742188,
+      149.53846740722656,
+      67.34066009521484,
+      39.120880126953125,
+      26.25
+    ],
+    "device": "cuda",
+    "python": "3.12.14",
+    "packages": {
+      "lerobot": "0.6.1",
+      "torch": "2.11.0",
+      "diffusers": "0.39.0",
+      "av": "15.1.0"
+    },
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "determinism": "Same batch-specific RNG seeds; deterministic algorithms enabled, TF32 disabled"
+  },
+  "results": [
+    {
+      "step": 30000,
+      "checkpoint": "outputs/train/dp_v1_0/checkpoints/030000/pretrained_model",
+      "model_sha256": "e66140cb1b74f444b3260117162616af7f8bea0859ef5162fee05c3b2f174d0d",
+      "seeds": [
+        {
+          "seed": 20260930,
+          "episodes": [
+            {
+              "episode_id": 26,
+              "seed": 20260930,
+              "frames": 375,
+              "denoising_loss": 0.022327680098513762,
+              "valid_action_pairs": 2972,
+              "normalized_mae": 0.0342241093194444,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.6643279725297142,
+                "shoulder_lift.pos": 5.1406185694971445,
+                "elbow_flex.pos": 3.905708701160522,
+                "wrist_flex.pos": 1.7398204200200407,
+                "wrist_roll.pos": 0.7799797250637296,
+                "gripper.pos": 1.771599743018882
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.4456963757114005,
+                "shoulder_lift.pos": 8.1714699272947,
+                "elbow_flex.pos": 5.910919300163047,
+                "wrist_flex.pos": 2.435751539664614,
+                "wrist_roll.pos": 1.1195119981800568,
+                "gripper.pos": 4.028799678316391
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 5.690729355812071,
+                "shoulder_lift.pos": 19.66852798461914,
+                "elbow_flex.pos": 13.986230468749996,
+                "wrist_flex.pos": 4.925869941711426,
+                "wrist_roll.pos": 2.4397185325622552,
+                "gripper.pos": 12.263085651397704
+              },
+              "gripper_mae": 1.771599743018882,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 7.732160367071629,
+              "opening_gripper_signed_error": -7.032420275111993,
+              "batch_inference_seconds_mean": 1.1102640301960105,
+              "batch_inference_seconds_p95": 1.1116965869441628,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/030000/seed_20260930_episode_26.npz"
+            },
+            {
+              "episode_id": 32,
+              "seed": 20260930,
+              "frames": 319,
+              "denoising_loss": 0.01811519338162528,
+              "valid_action_pairs": 2524,
+              "normalized_mae": 0.03353446207627979,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.749659683629162,
+                "shoulder_lift.pos": 3.8606114391172555,
+                "elbow_flex.pos": 3.8253617861947244,
+                "wrist_flex.pos": 1.2765674092312433,
+                "wrist_roll.pos": 0.9370399586939018,
+                "gripper.pos": 1.9450527447528205
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.6880255810767233,
+                "shoulder_lift.pos": 5.676368169548711,
+                "elbow_flex.pos": 5.1870089010094445,
+                "wrist_flex.pos": 2.367685636118817,
+                "wrist_roll.pos": 1.2609580201093107,
+                "gripper.pos": 4.159825850799159
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 5.758567309379577,
+                "shoulder_lift.pos": 12.674692392349241,
+                "elbow_flex.pos": 11.014004898071288,
+                "wrist_flex.pos": 4.618725204467773,
+                "wrist_roll.pos": 2.670309829711914,
+                "gripper.pos": 12.550022840499876
+              },
+              "gripper_mae": 1.9450527447528205,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 6.960545529921849,
+              "opening_gripper_signed_error": -3.172101527452469,
+              "batch_inference_seconds_mean": 1.110591594420839,
+              "batch_inference_seconds_p95": 1.111066917167045,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/030000/seed_20260930_episode_32.npz"
+            },
+            {
+              "episode_id": 47,
+              "seed": 20260930,
+              "frames": 314,
+              "denoising_loss": 0.02171007560411836,
+              "valid_action_pairs": 2484,
+              "normalized_mae": 0.0369014595142993,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 2.28911398815504,
+                "shoulder_lift.pos": 4.448777962290051,
+                "elbow_flex.pos": 2.7378650088817027,
+                "wrist_flex.pos": 1.1596817594027558,
+                "wrist_roll.pos": 1.260297150235629,
+                "gripper.pos": 2.1303166217994
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 3.3330909034776077,
+                "shoulder_lift.pos": 6.618038147503491,
+                "elbow_flex.pos": 3.9553641100211254,
+                "wrist_flex.pos": 1.8795919388720965,
+                "wrist_roll.pos": 2.0082036120850684,
+                "gripper.pos": 4.27374165479177
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 7.467702150344842,
+                "shoulder_lift.pos": 15.092533493041984,
+                "elbow_flex.pos": 8.586534404754632,
+                "wrist_flex.pos": 4.224477767944336,
+                "wrist_roll.pos": 4.708497238159176,
+                "gripper.pos": 12.716910886764522
+              },
+              "gripper_mae": 2.1303166217994,
+              "opening_action_pairs": 88,
+              "opening_gripper_mae": 6.42267689650709,
+              "opening_gripper_signed_error": -2.0660830709067257,
+              "batch_inference_seconds_mean": 1.1098698407877237,
+              "batch_inference_seconds_p95": 1.1114777447190136,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/030000/seed_20260930_episode_47.npz"
+            },
+            {
+              "episode_id": 19,
+              "seed": 20260930,
+              "frames": 312,
+              "denoising_loss": 0.02228468673852965,
+              "valid_action_pairs": 2468,
+              "normalized_mae": 0.033700503676804716,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.908310117843037,
+                "shoulder_lift.pos": 3.8772142313094733,
+                "elbow_flex.pos": 3.2587811181524007,
+                "wrist_flex.pos": 2.1457228204612795,
+                "wrist_roll.pos": 0.8190947011765244,
+                "gripper.pos": 1.7322956398129463
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.967233409474011,
+                "shoulder_lift.pos": 6.306348338588662,
+                "elbow_flex.pos": 4.58425301500988,
+                "wrist_flex.pos": 3.307214646720476,
+                "wrist_roll.pos": 1.2212792847663854,
+                "gripper.pos": 3.948935138040967
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 7.241964435577393,
+                "shoulder_lift.pos": 15.420254135131842,
+                "elbow_flex.pos": 9.714393997192383,
+                "wrist_flex.pos": 7.483348083496095,
+                "wrist_roll.pos": 2.6335029602050786,
+                "gripper.pos": 11.786006164550782
+              },
+              "gripper_mae": 1.7322956398129463,
+              "opening_action_pairs": 80,
+              "opening_gripper_mae": 5.076980198919773,
+              "opening_gripper_signed_error": -3.0794823184609412,
+              "batch_inference_seconds_mean": 1.1110924902515342,
+              "batch_inference_seconds_p95": 1.1114261615090073,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/030000/seed_20260930_episode_19.npz"
+            },
+            {
+              "episode_id": 43,
+              "seed": 20260930,
+              "frames": 354,
+              "denoising_loss": 0.022413645034371796,
+              "valid_action_pairs": 2804,
+              "normalized_mae": 0.037667110152185435,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.4635242906408372,
+                "shoulder_lift.pos": 3.584262816695106,
+                "elbow_flex.pos": 3.454285497555294,
+                "wrist_flex.pos": 1.3878967785801255,
+                "wrist_roll.pos": 1.2890874757916373,
+                "gripper.pos": 2.5683531449541728
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.1067806247449417,
+                "shoulder_lift.pos": 5.460477193518652,
+                "elbow_flex.pos": 4.6124520125094,
+                "wrist_flex.pos": 2.3732494471219123,
+                "wrist_roll.pos": 1.8166387691898884,
+                "gripper.pos": 5.696047945301
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 4.095942449569701,
+                "shoulder_lift.pos": 12.499228620529173,
+                "elbow_flex.pos": 9.063265228271485,
+                "wrist_flex.pos": 5.664819717407226,
+                "wrist_roll.pos": 4.100330853462214,
+                "gripper.pos": 16.866519260406495
+              },
+              "gripper_mae": 2.5683531449541728,
+              "opening_action_pairs": 104,
+              "opening_gripper_mae": 8.356501576992182,
+              "opening_gripper_signed_error": -4.009978961486083,
+              "batch_inference_seconds_mean": 1.1100948655874365,
+              "batch_inference_seconds_p95": 1.1114022276364266,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/030000/seed_20260930_episode_43.npz"
+            }
+          ],
+          "overall": {
+            "frames": 1674,
+            "valid_action_pairs": 13252,
+            "normalized_mae": 0.035225602214950226,
+            "per_joint_mae": {
+              "shoulder_pan.pos": 1.8006424995630061,
+              "shoulder_lift.pos": 4.202543297622307,
+              "elbow_flex.pos": 3.455502899563226,
+              "wrist_flex.pos": 1.5439751288554764,
+              "wrist_roll.pos": 1.014933121373493,
+              "gripper.pos": 2.0331408021481887
+            },
+            "per_joint_rmse": {
+              "shoulder_pan.pos": 2.716410233926732,
+              "shoulder_lift.pos": 6.560276750212144,
+              "elbow_flex.pos": 4.9303110043064375,
+              "wrist_flex.pos": 2.507831488236157,
+              "wrist_roll.pos": 1.5218124007859353,
+              "gripper.pos": 4.486511797354406
+            },
+            "per_joint_abs_error_p95": {
+              "shoulder_pan.pos": 5.979119682312006,
+              "shoulder_lift.pos": 14.830749750137324,
+              "elbow_flex.pos": 10.64305372238159,
+              "wrist_flex.pos": 5.417005348205566,
+              "wrist_roll.pos": 3.2337183952331543,
+              "gripper.pos": 13.034310483932488
+            },
+            "gripper_mae": 2.0331408021481887,
+            "opening_action_pairs": 464,
+            "opening_gripper_mae": 7.006314467510273,
+            "opening_gripper_signed_error": -3.9328573292185522,
+            "denoising_loss": 0.021419261093167954,
+            "batch_inference_seconds_mean": 1.1103684497573436,
+            "batch_inference_seconds_p95": 1.1114583779126406
+          }
+        },
+        {
+          "seed": 20260931,
+          "episodes": [
+            {
+              "episode_id": 26,
+              "seed": 20260931,
+              "frames": 375,
+              "denoising_loss": 0.023050750005990266,
+              "valid_action_pairs": 2972,
+              "normalized_mae": 0.034069520156210065,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.7509674319488524,
+                "shoulder_lift.pos": 5.264361698125285,
+                "elbow_flex.pos": 3.953322846668084,
+                "wrist_flex.pos": 1.7016719738535413,
+                "wrist_roll.pos": 0.7921659949650515,
+                "gripper.pos": 1.6816904118653102
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.5798103943522848,
+                "shoulder_lift.pos": 8.222067274639793,
+                "elbow_flex.pos": 5.847157507396264,
+                "wrist_flex.pos": 2.489072968104905,
+                "wrist_roll.pos": 1.2315116230827021,
+                "gripper.pos": 3.8561727688563274
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 5.797727322578425,
+                "shoulder_lift.pos": 20.337418365478513,
+                "elbow_flex.pos": 13.227504348754879,
+                "wrist_flex.pos": 5.209718132019041,
+                "wrist_roll.pos": 2.7640137672424308,
+                "gripper.pos": 11.07738590240478
+              },
+              "gripper_mae": 1.6816904118653102,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 6.550551561017831,
+              "opening_gripper_signed_error": -5.982980387906234,
+              "batch_inference_seconds_mean": 1.1119951364346483,
+              "batch_inference_seconds_p95": 1.1142333578318357,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/030000/seed_20260931_episode_26.npz"
+            },
+            {
+              "episode_id": 32,
+              "seed": 20260931,
+              "frames": 319,
+              "denoising_loss": 0.018502750692357746,
+              "valid_action_pairs": 2524,
+              "normalized_mae": 0.03424343493259151,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.7088214188176554,
+                "shoulder_lift.pos": 3.708048792228268,
+                "elbow_flex.pos": 3.8515337002589094,
+                "wrist_flex.pos": 1.3248865245450319,
+                "wrist_roll.pos": 0.9713526293517293,
+                "gripper.pos": 2.0575700185236574
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.706646440722356,
+                "shoulder_lift.pos": 5.2792848453580765,
+                "elbow_flex.pos": 5.304472029383683,
+                "wrist_flex.pos": 2.358728245058195,
+                "wrist_roll.pos": 1.3172202990287247,
+                "gripper.pos": 4.448661851550003
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 6.180598187446592,
+                "shoulder_lift.pos": 11.620966529846191,
+                "elbow_flex.pos": 11.98008661270141,
+                "wrist_flex.pos": 5.366061401367187,
+                "wrist_roll.pos": 2.78423957824707,
+                "gripper.pos": 13.5897967338562
+              },
+              "gripper_mae": 2.0575700185236574,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 7.510685650010903,
+              "opening_gripper_signed_error": -4.5390752131740255,
+              "batch_inference_seconds_mean": 1.1113856336683967,
+              "batch_inference_seconds_p95": 1.1142400646116584,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/030000/seed_20260931_episode_32.npz"
+            },
+            {
+              "episode_id": 47,
+              "seed": 20260931,
+              "frames": 314,
+              "denoising_loss": 0.026211707698549056,
+              "valid_action_pairs": 2484,
+              "normalized_mae": 0.03604175349856841,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 2.2337403273068954,
+                "shoulder_lift.pos": 4.309332351069807,
+                "elbow_flex.pos": 2.7345051575158146,
+                "wrist_flex.pos": 1.176151507526588,
+                "wrist_roll.pos": 1.2706575017428436,
+                "gripper.pos": 2.033978698670192
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 3.249939696037549,
+                "shoulder_lift.pos": 6.3883411960133625,
+                "elbow_flex.pos": 3.891092367141464,
+                "wrist_flex.pos": 1.8821210586487536,
+                "wrist_roll.pos": 1.9882925985845397,
+                "gripper.pos": 4.189980866792326
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 7.586684298515318,
+                "shoulder_lift.pos": 14.725041103363036,
+                "elbow_flex.pos": 8.363332080841063,
+                "wrist_flex.pos": 4.075107192993163,
+                "wrist_roll.pos": 4.344747161865232,
+                "gripper.pos": 12.631463527679438
+              },
+              "gripper_mae": 2.033978698670192,
+              "opening_action_pairs": 88,
+              "opening_gripper_mae": 6.723717873746699,
+              "opening_gripper_signed_error": -3.167990955439481,
+              "batch_inference_seconds_mean": 1.1107235604198649,
+              "batch_inference_seconds_p95": 1.1141640079207717,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/030000/seed_20260931_episode_47.npz"
+            },
+            {
+              "episode_id": 19,
+              "seed": 20260931,
+              "frames": 312,
+              "denoising_loss": 0.02466392091427667,
+              "valid_action_pairs": 2468,
+              "normalized_mae": 0.03412197946909737,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 2.115024211872339,
+                "shoulder_lift.pos": 3.803011746397861,
+                "elbow_flex.pos": 3.221514351508992,
+                "wrist_flex.pos": 2.231255593137571,
+                "wrist_roll.pos": 0.828634408150152,
+                "gripper.pos": 1.6804121819172337
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 3.1732511454309145,
+                "shoulder_lift.pos": 6.249322839581544,
+                "elbow_flex.pos": 4.668264621454886,
+                "wrist_flex.pos": 3.384989633919769,
+                "wrist_roll.pos": 1.249380365792796,
+                "gripper.pos": 3.747962271246592
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 7.299204301834108,
+                "shoulder_lift.pos": 15.459674072265635,
+                "elbow_flex.pos": 9.844045305252076,
+                "wrist_flex.pos": 6.928075599670412,
+                "wrist_roll.pos": 2.635618591308595,
+                "gripper.pos": 10.90108861923218
+              },
+              "gripper_mae": 1.6804121819172337,
+              "opening_action_pairs": 80,
+              "opening_gripper_mae": 6.592975810170174,
+              "opening_gripper_signed_error": -4.079641595482826,
+              "batch_inference_seconds_mean": 1.1117670148706589,
+              "batch_inference_seconds_p95": 1.1120882915798576,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/030000/seed_20260931_episode_19.npz"
+            },
+            {
+              "episode_id": 43,
+              "seed": 20260931,
+              "frames": 354,
+              "denoising_loss": 0.02455587986077966,
+              "valid_action_pairs": 2804,
+              "normalized_mae": 0.035581373517848854,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.3380437244883023,
+                "shoulder_lift.pos": 3.5741075113463547,
+                "elbow_flex.pos": 3.608848730258952,
+                "wrist_flex.pos": 1.2880709875327203,
+                "wrist_roll.pos": 1.227402761897415,
+                "gripper.pos": 2.354725779824692
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 1.830622520349053,
+                "shoulder_lift.pos": 5.466877371912688,
+                "elbow_flex.pos": 4.738612453747211,
+                "wrist_flex.pos": 2.2355635140027177,
+                "wrist_roll.pos": 1.7362104022191596,
+                "gripper.pos": 5.380108008914197
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 3.9263246536254877,
+                "shoulder_lift.pos": 11.951451492309566,
+                "elbow_flex.pos": 9.24630742073059,
+                "wrist_flex.pos": 5.156647491455077,
+                "wrist_roll.pos": 4.001019549369812,
+                "gripper.pos": 15.886981439590453
+              },
+              "gripper_mae": 2.354725779824692,
+              "opening_action_pairs": 104,
+              "opening_gripper_mae": 7.672946754556436,
+              "opening_gripper_signed_error": -4.359961123420642,
+              "batch_inference_seconds_mean": 1.1107402612455188,
+              "batch_inference_seconds_p95": 1.1120795371010899,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/030000/seed_20260931_episode_43.npz"
+            }
+          ],
+          "overall": {
+            "frames": 1674,
+            "valid_action_pairs": 13252,
+            "normalized_mae": 0.034801990343973875,
+            "per_joint_mae": {
+              "shoulder_pan.pos": 1.8138624962454128,
+              "shoulder_lift.pos": 4.15913146169597,
+              "elbow_flex.pos": 3.4962999268178847,
+              "wrist_flex.pos": 1.5425168194873002,
+              "wrist_roll.pos": 1.0148680705949327,
+              "gripper.pos": 1.9614852150554136
+            },
+            "per_joint_rmse": {
+              "shoulder_pan.pos": 2.7298522031400783,
+              "shoulder_lift.pos": 6.458804021912508,
+              "elbow_flex.pos": 4.967333699971669,
+              "wrist_flex.pos": 2.5108754530152932,
+              "wrist_roll.pos": 1.5297534026809438,
+              "gripper.pos": 4.37443584936111
+            },
+            "per_joint_abs_error_p95": {
+              "shoulder_pan.pos": 6.1332184314727645,
+              "shoulder_lift.pos": 14.733303070068347,
+              "elbow_flex.pos": 10.698108863830559,
+              "wrist_flex.pos": 5.474089050292958,
+              "wrist_roll.pos": 3.3522604942321776,
+              "gripper.pos": 12.733464145660397
+            },
+            "gripper_mae": 1.9614852150554136,
+            "opening_action_pairs": 464,
+            "opening_gripper_mae": 7.0409277423188605,
+            "opening_gripper_signed_error": -4.458422039346448,
+            "denoising_loss": 0.02339594368961959,
+            "batch_inference_seconds_mean": 1.1113287417628577,
+            "batch_inference_seconds_p95": 1.1141783350612968
+          }
+        },
+        {
+          "seed": 20260932,
+          "episodes": [
+            {
+              "episode_id": 26,
+              "seed": 20260932,
+              "frames": 375,
+              "denoising_loss": 0.021746869295835494,
+              "valid_action_pairs": 2972,
+              "normalized_mae": 0.03548187175177887,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.7702861698407022,
+                "shoulder_lift.pos": 5.415490607193309,
+                "elbow_flex.pos": 4.18527463914809,
+                "wrist_flex.pos": 1.7696487111005617,
+                "wrist_roll.pos": 0.786645281523426,
+                "gripper.pos": 1.8038442227713674
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.637836600073478,
+                "shoulder_lift.pos": 8.333008158669644,
+                "elbow_flex.pos": 6.20754492864221,
+                "wrist_flex.pos": 2.468194882659282,
+                "wrist_roll.pos": 1.1810183965988388,
+                "gripper.pos": 4.030980294519495
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 6.311448335647581,
+                "shoulder_lift.pos": 19.557922363281246,
+                "elbow_flex.pos": 14.389203071594235,
+                "wrist_flex.pos": 5.21768112182617,
+                "wrist_roll.pos": 2.545482301712035,
+                "gripper.pos": 11.69753913879393
+              },
+              "gripper_mae": 1.8038442227713674,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 7.72162476927042,
+              "opening_gripper_signed_error": -6.02750302106142,
+              "batch_inference_seconds_mean": 1.1117232087999582,
+              "batch_inference_seconds_p95": 1.1120728310663253,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/030000/seed_20260932_episode_26.npz"
+            },
+            {
+              "episode_id": 32,
+              "seed": 20260932,
+              "frames": 319,
+              "denoising_loss": 0.021226545903820043,
+              "valid_action_pairs": 2524,
+              "normalized_mae": 0.03542402382664413,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.782508908923001,
+                "shoulder_lift.pos": 3.979119102274276,
+                "elbow_flex.pos": 3.5925108082179222,
+                "wrist_flex.pos": 1.2603156562841449,
+                "wrist_roll.pos": 1.0235346886321972,
+                "gripper.pos": 2.194545964466883
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.794527489273745,
+                "shoulder_lift.pos": 5.719705272230544,
+                "elbow_flex.pos": 4.83703042130519,
+                "wrist_flex.pos": 2.209695900837796,
+                "wrist_roll.pos": 1.395875151241237,
+                "gripper.pos": 4.69961844146638
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 6.029712772369384,
+                "shoulder_lift.pos": 12.511407279968262,
+                "elbow_flex.pos": 10.223839378356933,
+                "wrist_flex.pos": 4.570171356201172,
+                "wrist_roll.pos": 3.023933410644531,
+                "gripper.pos": 13.318172836303711
+              },
+              "gripper_mae": 2.194545964466883,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 8.034838924805323,
+              "opening_gripper_signed_error": -3.972918381293615,
+              "batch_inference_seconds_mean": 1.11171967840055,
+              "batch_inference_seconds_p95": 1.112022654642351,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/030000/seed_20260932_episode_32.npz"
+            },
+            {
+              "episode_id": 47,
+              "seed": 20260932,
+              "frames": 314,
+              "denoising_loss": 0.024605815598420847,
+              "valid_action_pairs": 2484,
+              "normalized_mae": 0.03629918559844352,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 2.2145203936143196,
+                "shoulder_lift.pos": 4.545187996385466,
+                "elbow_flex.pos": 2.7984993723903493,
+                "wrist_flex.pos": 1.2890756917268567,
+                "wrist_roll.pos": 1.2305063970998866,
+                "gripper.pos": 2.0123599786641324
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 3.350079040033542,
+                "shoulder_lift.pos": 6.536138439912574,
+                "elbow_flex.pos": 3.869657339601159,
+                "wrist_flex.pos": 2.0854238771100984,
+                "wrist_roll.pos": 2.015353098099256,
+                "gripper.pos": 4.086090017375101
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 7.635027170181273,
+                "shoulder_lift.pos": 14.938968658447262,
+                "elbow_flex.pos": 8.218040657043456,
+                "wrist_flex.pos": 4.4070915222167955,
+                "wrist_roll.pos": 4.479868125915524,
+                "gripper.pos": 12.195887660980222
+              },
+              "gripper_mae": 2.0123599786641324,
+              "opening_action_pairs": 88,
+              "opening_gripper_mae": 6.750762096860192,
+              "opening_gripper_signed_error": -2.633620568297126,
+              "batch_inference_seconds_mean": 1.1123620213591494,
+              "batch_inference_seconds_p95": 1.1144582243170589,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/030000/seed_20260932_episode_47.npz"
+            },
+            {
+              "episode_id": 19,
+              "seed": 20260932,
+              "frames": 312,
+              "denoising_loss": 0.0224901819601655,
+              "valid_action_pairs": 2468,
+              "normalized_mae": 0.03316169635154537,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 2.0670394851091034,
+                "shoulder_lift.pos": 3.9058934430104215,
+                "elbow_flex.pos": 3.2844572311427256,
+                "wrist_flex.pos": 2.305700425777095,
+                "wrist_roll.pos": 0.8003483715088286,
+                "gripper.pos": 1.5122013189490262
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 3.184503708433269,
+                "shoulder_lift.pos": 6.424320875013525,
+                "elbow_flex.pos": 4.780116087929,
+                "wrist_flex.pos": 3.483489200948312,
+                "wrist_roll.pos": 1.195474323422415,
+                "gripper.pos": 3.5960461630857523
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 7.6377516746521,
+                "shoulder_lift.pos": 15.384613037109375,
+                "elbow_flex.pos": 10.014987564086914,
+                "wrist_flex.pos": 7.321060371398926,
+                "wrist_roll.pos": 2.517792224884033,
+                "gripper.pos": 10.683216047286999
+              },
+              "gripper_mae": 1.5122013189490262,
+              "opening_action_pairs": 80,
+              "opening_gripper_mae": 5.827201691269875,
+              "opening_gripper_signed_error": -1.61585833132267,
+              "batch_inference_seconds_mean": 1.1142763029306362,
+              "batch_inference_seconds_p95": 1.1145519027020783,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/030000/seed_20260932_episode_19.npz"
+            },
+            {
+              "episode_id": 43,
+              "seed": 20260932,
+              "frames": 354,
+              "denoising_loss": 0.02289700113489466,
+              "valid_action_pairs": 2804,
+              "normalized_mae": 0.03378222546526459,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.4797291785382936,
+                "shoulder_lift.pos": 3.8143767452614115,
+                "elbow_flex.pos": 3.566034065535592,
+                "wrist_flex.pos": 1.4073156800317697,
+                "wrist_roll.pos": 1.18325913343552,
+                "gripper.pos": 1.9506053077894
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.064596198004453,
+                "shoulder_lift.pos": 5.734115624053878,
+                "elbow_flex.pos": 4.632633527789459,
+                "wrist_flex.pos": 2.4143141173560267,
+                "wrist_roll.pos": 1.6961240936103859,
+                "gripper.pos": 4.710090270239887
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 4.280089855194091,
+                "shoulder_lift.pos": 13.225132465362545,
+                "elbow_flex.pos": 9.392249488830563,
+                "wrist_flex.pos": 5.616088867187498,
+                "wrist_roll.pos": 3.7891264200210566,
+                "gripper.pos": 13.308338642120336
+              },
+              "gripper_mae": 1.9506053077894,
+              "opening_action_pairs": 104,
+              "opening_gripper_mae": 6.205767695720379,
+              "opening_gripper_signed_error": -3.323141043002789,
+              "batch_inference_seconds_mean": 1.1131662354908056,
+              "batch_inference_seconds_p95": 1.114533255249262,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/030000/seed_20260932_episode_43.npz"
+            }
+          ],
+          "overall": {
+            "frames": 1674,
+            "valid_action_pairs": 13252,
+            "normalized_mae": 0.03483232438963826,
+            "per_joint_mae": {
+              "shoulder_pan.pos": 1.8496699144655022,
+              "shoulder_lift.pos": 4.358861990099834,
+              "elbow_flex.pos": 3.5136436699916866,
+              "wrist_flex.pos": 1.6057258166109656,
+              "wrist_roll.pos": 1.0014343202707814,
+              "gripper.pos": 1.8940817514035841
+            },
+            "per_joint_rmse": {
+              "shoulder_pan.pos": 2.8181765762745705,
+              "shoulder_lift.pos": 6.667468904480104,
+              "elbow_flex.pos": 4.9700405833705545,
+              "wrist_flex.pos": 2.569954854244528,
+              "wrist_roll.pos": 1.5231942394124636,
+              "gripper.pos": 4.25237988310142
+            },
+            "per_joint_abs_error_p95": {
+              "shoulder_pan.pos": 6.303993701934812,
+              "shoulder_lift.pos": 15.364211368560767,
+              "elbow_flex.pos": 10.738156032562246,
+              "wrist_flex.pos": 5.620656204223628,
+              "wrist_roll.pos": 3.3233916759490962,
+              "gripper.pos": 12.441315221786498
+            },
+            "gripper_mae": 1.8940817514035841,
+            "opening_action_pairs": 464,
+            "opening_gripper_mae": 6.935912833645426,
+            "opening_gripper_signed_error": -3.591970688823996,
+            "denoising_loss": 0.022565737993121504,
+            "batch_inference_seconds_mean": 1.1126232948595596,
+            "batch_inference_seconds_p95": 1.1144763028714806
+          }
+        }
+      ]
+    },
+    {
+      "step": 40000,
+      "checkpoint": "outputs/train/dp_v1_0/checkpoints/040000/pretrained_model",
+      "model_sha256": "fbcdbbf6e954ef03b8114e77e1318699018b5f2615c63ccd834ad5d06e46ed2f",
+      "seeds": [
+        {
+          "seed": 20260930,
+          "episodes": [
+            {
+              "episode_id": 26,
+              "seed": 20260930,
+              "frames": 375,
+              "denoising_loss": 0.024256567106892665,
+              "valid_action_pairs": 2972,
+              "normalized_mae": 0.03403204136282602,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.4809286621666211,
+                "shoulder_lift.pos": 5.157012686875435,
+                "elbow_flex.pos": 4.134623617475318,
+                "wrist_flex.pos": 1.661705512538412,
+                "wrist_roll.pos": 0.7438013730106893,
+                "gripper.pos": 1.8403794780112852
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.3551501264596797,
+                "shoulder_lift.pos": 8.529163705793701,
+                "elbow_flex.pos": 6.2577760591424205,
+                "wrist_flex.pos": 2.4877016667601812,
+                "wrist_roll.pos": 1.1062120574186745,
+                "gripper.pos": 4.081592300158669
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 5.491247963905331,
+                "shoulder_lift.pos": 20.66080398559568,
+                "elbow_flex.pos": 14.7880217552185,
+                "wrist_flex.pos": 5.892018890380856,
+                "wrist_roll.pos": 2.5431959152221677,
+                "gripper.pos": 12.1445309638977
+              },
+              "gripper_mae": 1.8403794780112852,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 7.29072280228138,
+              "opening_gripper_signed_error": -6.732708965738614,
+              "batch_inference_seconds_mean": 1.1155033311509388,
+              "batch_inference_seconds_p95": 1.1158101317472755,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/040000/seed_20260930_episode_26.npz"
+            },
+            {
+              "episode_id": 32,
+              "seed": 20260930,
+              "frames": 319,
+              "denoising_loss": 0.017668411138593028,
+              "valid_action_pairs": 2524,
+              "normalized_mae": 0.03177585899356215,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.7068707290948288,
+                "shoulder_lift.pos": 3.4595449033256758,
+                "elbow_flex.pos": 3.9895418953215454,
+                "wrist_flex.pos": 1.1640222068822894,
+                "wrist_roll.pos": 1.0181617691475313,
+                "gripper.pos": 1.722256719747266
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.705335636293087,
+                "shoulder_lift.pos": 5.09147618081986,
+                "elbow_flex.pos": 5.289215043567658,
+                "wrist_flex.pos": 2.1158782292646303,
+                "wrist_roll.pos": 1.4282179534045496,
+                "gripper.pos": 3.8076244569637097
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 5.919758772850036,
+                "shoulder_lift.pos": 11.14772787094116,
+                "elbow_flex.pos": 11.310565853118892,
+                "wrist_flex.pos": 4.711669158935545,
+                "wrist_roll.pos": 3.035303497314452,
+                "gripper.pos": 11.887903690338128
+              },
+              "gripper_mae": 1.722256719747266,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 6.493981468180816,
+              "opening_gripper_signed_error": -3.051544932027658,
+              "batch_inference_seconds_mean": 1.1154802276054396,
+              "batch_inference_seconds_p95": 1.1158514409791678,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/040000/seed_20260930_episode_32.npz"
+            },
+            {
+              "episode_id": 47,
+              "seed": 20260930,
+              "frames": 314,
+              "denoising_loss": 0.021969550793432886,
+              "valid_action_pairs": 2484,
+              "normalized_mae": 0.03668954840400068,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 2.345281886305786,
+                "shoulder_lift.pos": 3.8299849721664585,
+                "elbow_flex.pos": 2.653879739572077,
+                "wrist_flex.pos": 1.4163153275199558,
+                "wrist_roll.pos": 1.2674143748198923,
+                "gripper.pos": 2.0929480483470524
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 3.2784460797145556,
+                "shoulder_lift.pos": 6.006121156445652,
+                "elbow_flex.pos": 4.145430095882737,
+                "wrist_flex.pos": 2.3696598073419057,
+                "wrist_roll.pos": 2.0403387508568565,
+                "gripper.pos": 4.169954455540398
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 7.535911059379576,
+                "shoulder_lift.pos": 14.17198781967163,
+                "elbow_flex.pos": 9.733375549316406,
+                "wrist_flex.pos": 5.363532257080076,
+                "wrist_roll.pos": 4.751661109924316,
+                "gripper.pos": 12.456298160552974
+              },
+              "gripper_mae": 2.0929480483470524,
+              "opening_action_pairs": 88,
+              "opening_gripper_mae": 5.882104353471235,
+              "opening_gripper_signed_error": -0.4259462464939464,
+              "batch_inference_seconds_mean": 1.1144470795756205,
+              "batch_inference_seconds_p95": 1.1158278808463364,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/040000/seed_20260930_episode_47.npz"
+            },
+            {
+              "episode_id": 19,
+              "seed": 20260930,
+              "frames": 312,
+              "denoising_loss": 0.020368789358494375,
+              "valid_action_pairs": 2468,
+              "normalized_mae": 0.03099554370068162,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.8641262929433748,
+                "shoulder_lift.pos": 3.498745507224066,
+                "elbow_flex.pos": 2.8510288633104275,
+                "wrist_flex.pos": 2.0700948180410426,
+                "wrist_roll.pos": 0.7806229166312194,
+                "gripper.pos": 1.5232452081948085
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.8795436271508916,
+                "shoulder_lift.pos": 5.873284921949332,
+                "elbow_flex.pos": 4.147468190188934,
+                "wrist_flex.pos": 3.1182695490010244,
+                "wrist_roll.pos": 1.174246427136822,
+                "gripper.pos": 3.575171850550452
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 6.927306652069093,
+                "shoulder_lift.pos": 13.135835599899293,
+                "elbow_flex.pos": 9.33484115600586,
+                "wrist_flex.pos": 6.610197067260748,
+                "wrist_roll.pos": 2.659651517868043,
+                "gripper.pos": 10.703891944885257
+              },
+              "gripper_mae": 1.5232452081948085,
+              "opening_action_pairs": 80,
+              "opening_gripper_mae": 5.038216145336628,
+              "opening_gripper_signed_error": -3.1719593957066534,
+              "batch_inference_seconds_mean": 1.1156992060371125,
+              "batch_inference_seconds_p95": 1.115893268538639,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/040000/seed_20260930_episode_19.npz"
+            },
+            {
+              "episode_id": 43,
+              "seed": 20260930,
+              "frames": 354,
+              "denoising_loss": 0.020784300331047362,
+              "valid_action_pairs": 2804,
+              "normalized_mae": 0.03373357574739969,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.2120874948618925,
+                "shoulder_lift.pos": 3.005980230198267,
+                "elbow_flex.pos": 3.2739461928861116,
+                "wrist_flex.pos": 1.2361590022197293,
+                "wrist_roll.pos": 1.1505837335055973,
+                "gripper.pos": 2.3579751775625257
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 1.9735547626083612,
+                "shoulder_lift.pos": 4.742633433025169,
+                "elbow_flex.pos": 4.289007666012253,
+                "wrist_flex.pos": 2.262668778701681,
+                "wrist_roll.pos": 1.6552655845356081,
+                "gripper.pos": 5.368764085110572
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 4.157420825958251,
+                "shoulder_lift.pos": 11.073061656951904,
+                "elbow_flex.pos": 8.550936746597289,
+                "wrist_flex.pos": 5.612661743164059,
+                "wrist_roll.pos": 3.88125193119049,
+                "gripper.pos": 15.648929309844966
+              },
+              "gripper_mae": 2.3579751775625257,
+              "opening_action_pairs": 104,
+              "opening_gripper_mae": 7.792019329391993,
+              "opening_gripper_signed_error": -3.510678822031388,
+              "batch_inference_seconds_mean": 1.1145978069346811,
+              "batch_inference_seconds_p95": 1.1158346920274198,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/040000/seed_20260930_episode_43.npz"
+            }
+          ],
+          "overall": {
+            "frames": 1674,
+            "valid_action_pairs": 13252,
+            "normalized_mae": 0.03347179908803188,
+            "per_joint_mae": {
+              "shoulder_pan.pos": 1.7004602276150855,
+              "shoulder_lift.pos": 3.820999712462588,
+              "elbow_flex.pos": 3.408272469629343,
+              "wrist_flex.pos": 1.5069341956039874,
+              "wrist_roll.pos": 0.9871332206432459,
+              "gripper.pos": 1.9156805231735456
+            },
+            "per_joint_rmse": {
+              "shoulder_pan.pos": 2.6497076245021014,
+              "shoulder_lift.pos": 6.260780213678698,
+              "elbow_flex.pos": 4.942430044388338,
+              "wrist_flex.pos": 2.4874311385343746,
+              "wrist_roll.pos": 1.5098998113395334,
+              "gripper.pos": 4.2703750483155005
+            },
+            "per_joint_abs_error_p95": {
+              "shoulder_pan.pos": 5.822913026809676,
+              "shoulder_lift.pos": 14.026069784164424,
+              "elbow_flex.pos": 10.73810424804686,
+              "wrist_flex.pos": 5.741614341735839,
+              "wrist_roll.pos": 3.3023827552795386,
+              "gripper.pos": 12.374215126037587
+            },
+            "gripper_mae": 1.9156805231735456,
+            "opening_action_pairs": 464,
+            "opening_gripper_mae": 6.582724342572278,
+            "opening_gripper_signed_error": -3.438877140139711,
+            "denoising_loss": 0.02111324932166957,
+            "batch_inference_seconds_mean": 1.115141797150922,
+            "batch_inference_seconds_p95": 1.1158588360995054
+          }
+        },
+        {
+          "seed": 20260931,
+          "episodes": [
+            {
+              "episode_id": 26,
+              "seed": 20260931,
+              "frames": 375,
+              "denoising_loss": 0.024071190965672333,
+              "valid_action_pairs": 2972,
+              "normalized_mae": 0.034068466684590626,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.5603221349247693,
+                "shoulder_lift.pos": 5.154197919276489,
+                "elbow_flex.pos": 4.0969440743908745,
+                "wrist_flex.pos": 1.6457487378434892,
+                "wrist_roll.pos": 0.7620987879315424,
+                "gripper.pos": 1.8093171010388018
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.5090661621991583,
+                "shoulder_lift.pos": 8.528962494110777,
+                "elbow_flex.pos": 6.242774941882447,
+                "wrist_flex.pos": 2.534373264846496,
+                "wrist_roll.pos": 1.2196509223128054,
+                "gripper.pos": 4.006029543253856
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 5.656059646606446,
+                "shoulder_lift.pos": 21.177762603759763,
+                "elbow_flex.pos": 14.358315277099608,
+                "wrist_flex.pos": 5.9746093749999964,
+                "wrist_roll.pos": 2.9139674663543684,
+                "gripper.pos": 11.393516302108726
+              },
+              "gripper_mae": 1.8093171010388018,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 6.186343888441722,
+              "opening_gripper_signed_error": -5.363917271296184,
+              "batch_inference_seconds_mean": 1.1154916307770033,
+              "batch_inference_seconds_p95": 1.1158140063285829,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/040000/seed_20260931_episode_26.npz"
+            },
+            {
+              "episode_id": 32,
+              "seed": 20260931,
+              "frames": 319,
+              "denoising_loss": 0.018361840381062235,
+              "valid_action_pairs": 2524,
+              "normalized_mae": 0.03296486476973107,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.6956197105070632,
+                "shoulder_lift.pos": 3.358851380315617,
+                "elbow_flex.pos": 3.939458634603987,
+                "wrist_flex.pos": 1.1464454587401376,
+                "wrist_roll.pos": 1.0821210487897726,
+                "gripper.pos": 1.905985222730886
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.7363112839057226,
+                "shoulder_lift.pos": 4.865029071340424,
+                "elbow_flex.pos": 5.400220102075969,
+                "wrist_flex.pos": 2.0709602175919026,
+                "wrist_roll.pos": 1.5484488737416087,
+                "gripper.pos": 4.1839104430206
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 6.323980355262756,
+                "shoulder_lift.pos": 10.757261991500854,
+                "elbow_flex.pos": 11.91457290649414,
+                "wrist_flex.pos": 4.678053665161132,
+                "wrist_roll.pos": 3.221787071228027,
+                "gripper.pos": 12.785707807540893
+              },
+              "gripper_mae": 1.905985222730886,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 7.336775278051694,
+              "opening_gripper_signed_error": -4.363714411854744,
+              "batch_inference_seconds_mean": 1.1154809646308421,
+              "batch_inference_seconds_p95": 1.1158391924342141,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/040000/seed_20260931_episode_32.npz"
+            },
+            {
+              "episode_id": 47,
+              "seed": 20260931,
+              "frames": 314,
+              "denoising_loss": 0.026587321004788778,
+              "valid_action_pairs": 2484,
+              "normalized_mae": 0.036034311761348914,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 2.3268698875262928,
+                "shoulder_lift.pos": 3.864271420319587,
+                "elbow_flex.pos": 2.660490243955127,
+                "wrist_flex.pos": 1.4112524364305579,
+                "wrist_roll.pos": 1.2785672273804791,
+                "gripper.pos": 1.98560622535442
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 3.242523438597337,
+                "shoulder_lift.pos": 5.866262522753844,
+                "elbow_flex.pos": 4.146669924564122,
+                "wrist_flex.pos": 2.3657035233339823,
+                "wrist_roll.pos": 2.0380908861871503,
+                "gripper.pos": 4.1135110639073
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 7.640733671188352,
+                "shoulder_lift.pos": 13.342781639099119,
+                "elbow_flex.pos": 9.50888233184814,
+                "wrist_flex.pos": 4.974391365051269,
+                "wrist_roll.pos": 4.409250020980835,
+                "gripper.pos": 12.302389955520624
+              },
+              "gripper_mae": 1.98560622535442,
+              "opening_action_pairs": 88,
+              "opening_gripper_mae": 5.825756720521233,
+              "opening_gripper_signed_error": -1.7570817985317924,
+              "batch_inference_seconds_mean": 1.1144840538385323,
+              "batch_inference_seconds_p95": 1.1159788098651915,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/040000/seed_20260931_episode_47.npz"
+            },
+            {
+              "episode_id": 19,
+              "seed": 20260931,
+              "frames": 312,
+              "denoising_loss": 0.02257203765046329,
+              "valid_action_pairs": 2468,
+              "normalized_mae": 0.03210744346736642,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 2.049654952167402,
+                "shoulder_lift.pos": 3.4983415532090385,
+                "elbow_flex.pos": 2.865236662098809,
+                "wrist_flex.pos": 2.0531658747594204,
+                "wrist_roll.pos": 0.8120270926909856,
+                "gripper.pos": 1.5929812814080349
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 3.0645914557277893,
+                "shoulder_lift.pos": 5.834665292225292,
+                "elbow_flex.pos": 4.254336823530467,
+                "wrist_flex.pos": 3.1280939276274777,
+                "wrist_roll.pos": 1.2460415810072802,
+                "gripper.pos": 3.6669605902205724
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 7.200333738327028,
+                "shoulder_lift.pos": 13.655187034606934,
+                "elbow_flex.pos": 9.350972938537602,
+                "wrist_flex.pos": 6.333945083618165,
+                "wrist_roll.pos": 2.8878656387329116,
+                "gripper.pos": 11.040633296966558
+              },
+              "gripper_mae": 1.5929812814080349,
+              "opening_action_pairs": 80,
+              "opening_gripper_mae": 6.25663183927536,
+              "opening_gripper_signed_error": -3.739005148410797,
+              "batch_inference_seconds_mean": 1.1156264146288426,
+              "batch_inference_seconds_p95": 1.1158336230553687,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/040000/seed_20260931_episode_19.npz"
+            },
+            {
+              "episode_id": 43,
+              "seed": 20260931,
+              "frames": 354,
+              "denoising_loss": 0.02282358725991963,
+              "valid_action_pairs": 2804,
+              "normalized_mae": 0.0317946097494997,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.0593855519820212,
+                "shoulder_lift.pos": 2.9720618252917466,
+                "elbow_flex.pos": 3.3023716411559967,
+                "wrist_flex.pos": 1.127470215104956,
+                "wrist_roll.pos": 1.142360550530797,
+                "gripper.pos": 2.1745074686837436
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 1.6021531838924064,
+                "shoulder_lift.pos": 4.749748785273352,
+                "elbow_flex.pos": 4.318510669762898,
+                "wrist_flex.pos": 2.078421289630677,
+                "wrist_roll.pos": 1.5911990147226402,
+                "gripper.pos": 5.105061761947895
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 3.7514425277709953,
+                "shoulder_lift.pos": 11.011704254150382,
+                "elbow_flex.pos": 8.447898483276367,
+                "wrist_flex.pos": 4.719525146484373,
+                "wrist_roll.pos": 3.482206201553345,
+                "gripper.pos": 14.634197378158568
+              },
+              "gripper_mae": 2.1745074686837436,
+              "opening_action_pairs": 104,
+              "opening_gripper_mae": 7.835358276963234,
+              "opening_gripper_signed_error": -4.219420126997507,
+              "batch_inference_seconds_mean": 1.1146418087184429,
+              "batch_inference_seconds_p95": 1.1159266169182955,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/040000/seed_20260931_episode_43.npz"
+            }
+          ],
+          "overall": {
+            "frames": 1674,
+            "valid_action_pairs": 13252,
+            "normalized_mae": 0.033380417166891996,
+            "per_joint_mae": {
+              "shoulder_pan.pos": 1.7149133598429134,
+              "shoulder_lift.pos": 3.8003648973376216,
+              "elbow_flex.pos": 3.4001828639206124,
+              "wrist_flex.pos": 1.4729085799037889,
+              "wrist_roll.pos": 1.0096177155252601,
+              "gripper.pos": 1.8977542812363946
+            },
+            "per_joint_rmse": {
+              "shoulder_pan.pos": 2.664752091297041,
+              "shoulder_lift.pos": 6.195645379024469,
+              "elbow_flex.pos": 4.983416232022629,
+              "wrist_flex.pos": 2.4581984784516417,
+              "wrist_roll.pos": 1.5471803623092764,
+              "gripper.pos": 4.2571750493096285
+            },
+            "per_joint_abs_error_p95": {
+              "shoulder_pan.pos": 6.088136386871331,
+              "shoulder_lift.pos": 14.189855194091763,
+              "elbow_flex.pos": 11.085231208801266,
+              "wrist_flex.pos": 5.5594463348388645,
+              "wrist_roll.pos": 3.349109077453612,
+              "gripper.pos": 12.344452810287459
+            },
+            "gripper_mae": 1.8977542812363946,
+            "opening_action_pairs": 464,
+            "opening_gripper_mae": 6.7377022399470725,
+            "opening_gripper_signed_error": -3.9362412606333863,
+            "denoising_loss": 0.022911928390768072,
+            "batch_inference_seconds_mean": 1.1151422698964404,
+            "batch_inference_seconds_p95": 1.115870425477624
+          }
+        },
+        {
+          "seed": 20260932,
+          "episodes": [
+            {
+              "episode_id": 26,
+              "seed": 20260932,
+              "frames": 375,
+              "denoising_loss": 0.022398871548473837,
+              "valid_action_pairs": 2972,
+              "normalized_mae": 0.035421378328626185,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.569810302168492,
+                "shoulder_lift.pos": 5.324457677946117,
+                "elbow_flex.pos": 4.267391887299145,
+                "wrist_flex.pos": 1.6598069998329132,
+                "wrist_roll.pos": 0.7390658589102539,
+                "gripper.pos": 1.9668736207533333
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.543428929400701,
+                "shoulder_lift.pos": 8.591676544595744,
+                "elbow_flex.pos": 6.583226395467826,
+                "wrist_flex.pos": 2.5700511133331094,
+                "wrist_roll.pos": 1.1348876397745449,
+                "gripper.pos": 4.237209712300674
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 6.343505549430846,
+                "shoulder_lift.pos": 20.65389595031738,
+                "elbow_flex.pos": 15.168400573730457,
+                "wrist_flex.pos": 5.878008270263663,
+                "wrist_roll.pos": 2.618402671813963,
+                "gripper.pos": 12.160986661911007
+              },
+              "gripper_mae": 1.9668736207533333,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 7.398551103969415,
+              "opening_gripper_signed_error": -5.500919121007125,
+              "batch_inference_seconds_mean": 1.1155704217566613,
+              "batch_inference_seconds_p95": 1.1159031446557492,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/040000/seed_20260932_episode_26.npz"
+            },
+            {
+              "episode_id": 32,
+              "seed": 20260932,
+              "frames": 319,
+              "denoising_loss": 0.021608312690169273,
+              "valid_action_pairs": 2524,
+              "normalized_mae": 0.033723838355526184,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.7174873888734639,
+                "shoulder_lift.pos": 3.6349514784459647,
+                "elbow_flex.pos": 3.7299523522188847,
+                "wrist_flex.pos": 1.118874740298312,
+                "wrist_roll.pos": 1.1235244406384257,
+                "gripper.pos": 1.9844739864773682
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.806043215205935,
+                "shoulder_lift.pos": 5.334129665069973,
+                "elbow_flex.pos": 4.950154763961019,
+                "wrist_flex.pos": 1.9032836228838061,
+                "wrist_roll.pos": 1.571108279191361,
+                "gripper.pos": 4.297350105038374
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 6.272292017936705,
+                "shoulder_lift.pos": 11.79127731323242,
+                "elbow_flex.pos": 10.325882720947265,
+                "wrist_flex.pos": 4.506357574462889,
+                "wrist_roll.pos": 3.285076808929443,
+                "gripper.pos": 12.501186943054199
+              },
+              "gripper_mae": 1.9844739864773682,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 7.392068977157275,
+              "opening_gripper_signed_error": -3.947109098235766,
+              "batch_inference_seconds_mean": 1.1155406023957766,
+              "batch_inference_seconds_p95": 1.1159379531396554,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/040000/seed_20260932_episode_32.npz"
+            },
+            {
+              "episode_id": 47,
+              "seed": 20260932,
+              "frames": 314,
+              "denoising_loss": 0.025660648307270686,
+              "valid_action_pairs": 2484,
+              "normalized_mae": 0.03588417337775543,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 2.307589863245518,
+                "shoulder_lift.pos": 3.9801787843810765,
+                "elbow_flex.pos": 2.811407316782048,
+                "wrist_flex.pos": 1.467494634422511,
+                "wrist_roll.pos": 1.2564632911804985,
+                "gripper.pos": 1.916429851822039
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 3.32751251136089,
+                "shoulder_lift.pos": 5.845072861481945,
+                "elbow_flex.pos": 4.306994671785924,
+                "wrist_flex.pos": 2.494881401678476,
+                "wrist_roll.pos": 2.0662760541346805,
+                "gripper.pos": 3.917216670757629
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 7.59297285079956,
+                "shoulder_lift.pos": 13.119494056701647,
+                "elbow_flex.pos": 10.265460395812985,
+                "wrist_flex.pos": 5.618570327758787,
+                "wrist_roll.pos": 4.567208766937254,
+                "gripper.pos": 11.54944434165954
+              },
+              "gripper_mae": 1.916429851822039,
+              "opening_action_pairs": 88,
+              "opening_gripper_mae": 6.061623581431129,
+              "opening_gripper_signed_error": -1.6119655777107587,
+              "batch_inference_seconds_mean": 1.114436219399795,
+              "batch_inference_seconds_p95": 1.1158423636574297,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/040000/seed_20260932_episode_47.npz"
+            },
+            {
+              "episode_id": 19,
+              "seed": 20260932,
+              "frames": 312,
+              "denoising_loss": 0.020708678158907555,
+              "valid_action_pairs": 2468,
+              "normalized_mae": 0.030744660604062286,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.9723323338832615,
+                "shoulder_lift.pos": 3.6053035977074646,
+                "elbow_flex.pos": 2.890390319438769,
+                "wrist_flex.pos": 2.1575552431845395,
+                "wrist_roll.pos": 0.7790064201169501,
+                "gripper.pos": 1.3727640285725724
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 3.071981810184732,
+                "shoulder_lift.pos": 6.009007967244651,
+                "elbow_flex.pos": 4.328708230881026,
+                "wrist_flex.pos": 3.2751504247621432,
+                "wrist_roll.pos": 1.1855554026597874,
+                "gripper.pos": 3.4078442572326777
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 7.365470266342164,
+                "shoulder_lift.pos": 13.275321054458626,
+                "elbow_flex.pos": 9.35186519622803,
+                "wrist_flex.pos": 6.656382751464848,
+                "wrist_roll.pos": 2.6812029838562017,
+                "gripper.pos": 10.179336595535279
+              },
+              "gripper_mae": 1.3727640285725724,
+              "opening_action_pairs": 80,
+              "opening_gripper_mae": 5.582206609845161,
+              "opening_gripper_signed_error": -2.177727738022804,
+              "batch_inference_seconds_mean": 1.1156939365901053,
+              "batch_inference_seconds_p95": 1.1158914921805263,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/040000/seed_20260932_episode_19.npz"
+            },
+            {
+              "episode_id": 43,
+              "seed": 20260932,
+              "frames": 354,
+              "denoising_loss": 0.021104908077372503,
+              "valid_action_pairs": 2804,
+              "normalized_mae": 0.03137096928744101,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.266857378113053,
+                "shoulder_lift.pos": 3.229728128553797,
+                "elbow_flex.pos": 3.274800012491314,
+                "wrist_flex.pos": 1.1939627746712633,
+                "wrist_roll.pos": 1.0965464465458281,
+                "gripper.pos": 1.9714853110139958
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 1.9614001875958775,
+                "shoulder_lift.pos": 4.982094408169435,
+                "elbow_flex.pos": 4.222493400025058,
+                "wrist_flex.pos": 2.216491233158903,
+                "wrist_roll.pos": 1.5813454637440043,
+                "gripper.pos": 4.819755492407132
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 4.399561142921446,
+                "shoulder_lift.pos": 11.62628240585327,
+                "elbow_flex.pos": 8.783451080322266,
+                "wrist_flex.pos": 5.484327697753904,
+                "wrist_roll.pos": 3.629060029983519,
+                "gripper.pos": 14.381933212280268
+              },
+              "gripper_mae": 1.9714853110139958,
+              "opening_action_pairs": 104,
+              "opening_gripper_mae": 5.898935104791935,
+              "opening_gripper_signed_error": -3.1780545046696296,
+              "batch_inference_seconds_mean": 1.1146378081188433,
+              "batch_inference_seconds_p95": 1.115908744558692,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/040000/seed_20260932_episode_43.npz"
+            }
+          ],
+          "overall": {
+            "frames": 1674,
+            "valid_action_pairs": 13252,
+            "normalized_mae": 0.03345680737437216,
+            "per_joint_mae": {
+              "shoulder_pan.pos": 1.7470911482128084,
+              "shoulder_lift.pos": 3.9873012981031493,
+              "elbow_flex.pos": 3.425644939959301,
+              "wrist_flex.pos": 1.5148627286658272,
+              "wrist_roll.pos": 0.9923512162019434,
+              "gripper.pos": 1.8511016396977122
+            },
+            "per_joint_rmse": {
+              "shoulder_pan.pos": 2.7563451569848696,
+              "shoulder_lift.pos": 6.35252268486939,
+              "elbow_flex.pos": 5.012574457296149,
+              "wrist_flex.pos": 2.5249144273892514,
+              "wrist_roll.pos": 1.533019699738713,
+              "gripper.pos": 4.183076960573766
+            },
+            "per_joint_abs_error_p95": {
+              "shoulder_pan.pos": 6.356048727035521,
+              "shoulder_lift.pos": 14.526058769226054,
+              "elbow_flex.pos": 10.789306354522704,
+              "wrist_flex.pos": 5.709958267211909,
+              "wrist_roll.pos": 3.329863166809082,
+              "gripper.pos": 12.091957330703734
+            },
+            "gripper_mae": 1.8511016396977122,
+            "opening_action_pairs": 464,
+            "opening_gripper_mae": 6.494371083276025,
+            "opening_gripper_signed_error": -3.348274929770108,
+            "denoising_loss": 0.02227139617221846,
+            "batch_inference_seconds_mean": 1.1151736852452512,
+            "batch_inference_seconds_p95": 1.1159113943576813
+          }
+        }
+      ]
+    },
+    {
+      "step": 50000,
+      "checkpoint": "outputs/train/dp_v1_0/checkpoints/050000/pretrained_model",
+      "model_sha256": "5b8ab4c4b8ddb6de408a33fac9370d7105e8a63d1a9e0d0261f4a5beccde19fe",
+      "seeds": [
+        {
+          "seed": 20260930,
+          "episodes": [
+            {
+              "episode_id": 26,
+              "seed": 20260930,
+              "frames": 375,
+              "denoising_loss": 0.023821150075023372,
+              "valid_action_pairs": 2972,
+              "normalized_mae": 0.03399657459762583,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.4345486706390997,
+                "shoulder_lift.pos": 5.000684725022894,
+                "elbow_flex.pos": 3.9543425849116187,
+                "wrist_flex.pos": 1.5827985483736884,
+                "wrist_roll.pos": 0.7167573886476006,
+                "gripper.pos": 1.9659824428896884
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.2811320903848578,
+                "shoulder_lift.pos": 8.31142525350798,
+                "elbow_flex.pos": 6.053339635850431,
+                "wrist_flex.pos": 2.402240450350721,
+                "wrist_roll.pos": 1.1069719213079525,
+                "gripper.pos": 4.3606405302731845
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 5.208673501014709,
+                "shoulder_lift.pos": 19.78221588134764,
+                "elbow_flex.pos": 14.285489845275874,
+                "wrist_flex.pos": 5.560357666015623,
+                "wrist_roll.pos": 2.5830172538757323,
+                "gripper.pos": 13.240388679504392
+              },
+              "gripper_mae": 1.9659824428896884,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 7.303581915795803,
+              "opening_gripper_signed_error": -6.916446986297767,
+              "batch_inference_seconds_mean": 1.115567430021598,
+              "batch_inference_seconds_p95": 1.1158584057353438,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/050000/seed_20260930_episode_26.npz"
+            },
+            {
+              "episode_id": 32,
+              "seed": 20260930,
+              "frames": 319,
+              "denoising_loss": 0.01724416499834823,
+              "valid_action_pairs": 2524,
+              "normalized_mae": 0.030253273862555493,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.6763638761484916,
+                "shoulder_lift.pos": 3.259852017811758,
+                "elbow_flex.pos": 3.5311371024739344,
+                "wrist_flex.pos": 1.165476528476044,
+                "wrist_roll.pos": 1.004604527765144,
+                "gripper.pos": 1.6224239106554237
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.628526700968736,
+                "shoulder_lift.pos": 4.939630510546838,
+                "elbow_flex.pos": 4.75036871487017,
+                "wrist_flex.pos": 2.1183392240739782,
+                "wrist_roll.pos": 1.4296029512365724,
+                "gripper.pos": 3.708034917853339
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 5.812140488624572,
+                "shoulder_lift.pos": 10.881134510040283,
+                "elbow_flex.pos": 10.11222105026245,
+                "wrist_flex.pos": 4.872016143798827,
+                "wrist_roll.pos": 3.057135772705078,
+                "gripper.pos": 11.439643335342405
+              },
+              "gripper_mae": 1.6224239106554237,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 6.907565337916215,
+              "opening_gripper_signed_error": -4.389884563783805,
+              "batch_inference_seconds_mean": 1.1155353863025084,
+              "batch_inference_seconds_p95": 1.1159396092174574,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/050000/seed_20260930_episode_32.npz"
+            },
+            {
+              "episode_id": 47,
+              "seed": 20260930,
+              "frames": 314,
+              "denoising_loss": 0.021716612542439607,
+              "valid_action_pairs": 2484,
+              "normalized_mae": 0.035522349522221844,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 2.400086000861657,
+                "shoulder_lift.pos": 3.6607674508207086,
+                "elbow_flex.pos": 2.5069917754994497,
+                "wrist_flex.pos": 1.5147016221198484,
+                "wrist_roll.pos": 1.2811041984005251,
+                "gripper.pos": 1.8920862009319899
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 3.3423922222493463,
+                "shoulder_lift.pos": 5.967104682845816,
+                "elbow_flex.pos": 3.884527414361462,
+                "wrist_flex.pos": 2.44584956962345,
+                "wrist_roll.pos": 2.036358851316059,
+                "gripper.pos": 3.918676469038052
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 7.544810628890988,
+                "shoulder_lift.pos": 14.294143676757809,
+                "elbow_flex.pos": 8.939345550537107,
+                "wrist_flex.pos": 5.479384613037108,
+                "wrist_roll.pos": 4.6546134471893295,
+                "gripper.pos": 12.095684242248534
+              },
+              "gripper_mae": 1.8920862009319899,
+              "opening_action_pairs": 88,
+              "opening_gripper_mae": 6.103104935450987,
+              "opening_gripper_signed_error": -0.9387754608284343,
+              "batch_inference_seconds_mean": 1.1144679022952915,
+              "batch_inference_seconds_p95": 1.1158332399092614,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/050000/seed_20260930_episode_47.npz"
+            },
+            {
+              "episode_id": 19,
+              "seed": 20260930,
+              "frames": 312,
+              "denoising_loss": 0.02068266108369407,
+              "valid_action_pairs": 2468,
+              "normalized_mae": 0.030598515808695246,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.8217235273006862,
+                "shoulder_lift.pos": 3.554629909016518,
+                "elbow_flex.pos": 2.7117241257786557,
+                "wrist_flex.pos": 2.0866651797796956,
+                "wrist_roll.pos": 0.8024414810601085,
+                "gripper.pos": 1.4740994887568382
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.8003802237931836,
+                "shoulder_lift.pos": 6.03986307905185,
+                "elbow_flex.pos": 4.00910417631863,
+                "wrist_flex.pos": 3.0113107245956976,
+                "wrist_roll.pos": 1.205486362318716,
+                "gripper.pos": 3.4849215691656528
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 6.758253335952761,
+                "shoulder_lift.pos": 13.706910896301277,
+                "elbow_flex.pos": 8.665546035766601,
+                "wrist_flex.pos": 6.514794540405274,
+                "wrist_roll.pos": 2.6863574981689453,
+                "gripper.pos": 10.424748039245621
+              },
+              "gripper_mae": 1.4740994887568382,
+              "opening_action_pairs": 80,
+              "opening_gripper_mae": 5.200791007280349,
+              "opening_gripper_signed_error": -3.370835942029953,
+              "batch_inference_seconds_mean": 1.1156734666691568,
+              "batch_inference_seconds_p95": 1.1158834543079137,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/050000/seed_20260930_episode_19.npz"
+            },
+            {
+              "episode_id": 43,
+              "seed": 20260930,
+              "frames": 354,
+              "denoising_loss": 0.020252107195345696,
+              "valid_action_pairs": 2804,
+              "normalized_mae": 0.0331546454705519,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.21465867376234,
+                "shoulder_lift.pos": 2.9450470591747813,
+                "elbow_flex.pos": 3.257629124503503,
+                "wrist_flex.pos": 1.2074989000502734,
+                "wrist_roll.pos": 1.0664124546649623,
+                "gripper.pos": 2.3471965938806534
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 1.9781357712104466,
+                "shoulder_lift.pos": 4.793295515165825,
+                "elbow_flex.pos": 4.269615882322048,
+                "wrist_flex.pos": 2.300921207502429,
+                "wrist_roll.pos": 1.5659134028967545,
+                "gripper.pos": 5.271941444028205
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 4.307692050933838,
+                "shoulder_lift.pos": 11.534445667266843,
+                "elbow_flex.pos": 8.618869400024414,
+                "wrist_flex.pos": 5.902106857299803,
+                "wrist_roll.pos": 3.6541560888290405,
+                "gripper.pos": 15.001241588592523
+              },
+              "gripper_mae": 2.3471965938806534,
+              "opening_action_pairs": 104,
+              "opening_gripper_mae": 7.542819869059783,
+              "opening_gripper_signed_error": -3.951765191096526,
+              "batch_inference_seconds_mean": 1.1145737495997714,
+              "batch_inference_seconds_p95": 1.1158695930615068,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/050000/seed_20260930_episode_43.npz"
+            }
+          ],
+          "overall": {
+            "frames": 1674,
+            "valid_action_pairs": 13252,
+            "normalized_mae": 0.032758629796387,
+            "per_joint_mae": {
+              "shoulder_pan.pos": 1.6871680716334325,
+              "shoulder_lift.pos": 3.713702566627106,
+              "elbow_flex.pos": 3.2236033041708207,
+              "wrist_flex.pos": 1.5049785279522407,
+              "wrist_roll.pos": 0.9673055926730832,
+              "gripper.pos": 1.8757513342416794
+            },
+            "per_joint_rmse": {
+              "shoulder_pan.pos": 2.62019251915692,
+              "shoulder_lift.pos": 6.202349723356636,
+              "elbow_flex.pos": 4.711136735402001,
+              "wrist_flex.pos": 2.465600651542151,
+              "wrist_roll.pos": 1.4935972029062576,
+              "gripper.pos": 4.231339968771498
+            },
+            "per_joint_abs_error_p95": {
+              "shoulder_pan.pos": 5.774369835853572,
+              "shoulder_lift.pos": 14.137733364105216,
+              "elbow_flex.pos": 10.244356727600088,
+              "wrist_flex.pos": 5.7454437255859325,
+              "wrist_roll.pos": 3.3247458457946775,
+              "gripper.pos": 12.409606695175166
+            },
+            "gripper_mae": 1.8757513342416794,
+            "opening_action_pairs": 464,
+            "opening_gripper_mae": 6.685042925949754,
+            "opening_gripper_signed_error": -3.9842037168042412,
+            "denoising_loss": 0.020833376616605625,
+            "batch_inference_seconds_mean": 1.1151605909337152,
+            "batch_inference_seconds_p95": 1.1158784374129027
+          }
+        },
+        {
+          "seed": 20260931,
+          "episodes": [
+            {
+              "episode_id": 26,
+              "seed": 20260931,
+              "frames": 375,
+              "denoising_loss": 0.0234078548712035,
+              "valid_action_pairs": 2972,
+              "normalized_mae": 0.03347847907661345,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.5277957966899647,
+                "shoulder_lift.pos": 4.965975817899604,
+                "elbow_flex.pos": 3.9321401741952307,
+                "wrist_flex.pos": 1.540049011261274,
+                "wrist_roll.pos": 0.7405216620074306,
+                "gripper.pos": 1.8508515685275297
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.4416209274639993,
+                "shoulder_lift.pos": 8.267971415125805,
+                "elbow_flex.pos": 6.027501766735931,
+                "wrist_flex.pos": 2.4132024217053685,
+                "wrist_roll.pos": 1.2133362558628615,
+                "gripper.pos": 4.191699520178006
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 5.389123201370237,
+                "shoulder_lift.pos": 20.471021366119366,
+                "elbow_flex.pos": 13.791121768951413,
+                "wrist_flex.pos": 5.729425811767577,
+                "wrist_roll.pos": 2.944850444793699,
+                "gripper.pos": 12.96740465164182
+              },
+              "gripper_mae": 1.8508515685275297,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 6.561743217209975,
+              "opening_gripper_signed_error": -5.882012454171975,
+              "batch_inference_seconds_mean": 1.1155202522120895,
+              "batch_inference_seconds_p95": 1.1158627558965235,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/050000/seed_20260931_episode_26.npz"
+            },
+            {
+              "episode_id": 32,
+              "seed": 20260931,
+              "frames": 319,
+              "denoising_loss": 0.017901332834355976,
+              "valid_action_pairs": 2524,
+              "normalized_mae": 0.030892251948922395,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.67269132564969,
+                "shoulder_lift.pos": 3.1703986600159464,
+                "elbow_flex.pos": 3.5056454903916965,
+                "wrist_flex.pos": 1.124696288736044,
+                "wrist_roll.pos": 1.069326643331682,
+                "gripper.pos": 1.7180742326468559
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.6780466412134056,
+                "shoulder_lift.pos": 4.74121246420862,
+                "elbow_flex.pos": 4.8921112046928235,
+                "wrist_flex.pos": 2.0728475535807576,
+                "wrist_roll.pos": 1.560650987256385,
+                "gripper.pos": 3.940154335496561
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 6.246063041687011,
+                "shoulder_lift.pos": 10.383382797241207,
+                "elbow_flex.pos": 11.005144309997556,
+                "wrist_flex.pos": 4.868289947509765,
+                "wrist_roll.pos": 3.3067893028259276,
+                "gripper.pos": 12.21919341087341
+              },
+              "gripper_mae": 1.7180742326468559,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 7.25416615853707,
+              "opening_gripper_signed_error": -5.118174396455288,
+              "batch_inference_seconds_mean": 1.115514009213075,
+              "batch_inference_seconds_p95": 1.11585246368777,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/050000/seed_20260931_episode_32.npz"
+            },
+            {
+              "episode_id": 47,
+              "seed": 20260931,
+              "frames": 314,
+              "denoising_loss": 0.026239394812376065,
+              "valid_action_pairs": 2484,
+              "normalized_mae": 0.035770676126837556,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 2.422289864188615,
+                "shoulder_lift.pos": 3.6595691923358014,
+                "elbow_flex.pos": 2.4472233070459533,
+                "wrist_flex.pos": 1.5430490014633695,
+                "wrist_roll.pos": 1.2820405560799075,
+                "gripper.pos": 1.9196386618986605
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 3.3678267288021773,
+                "shoulder_lift.pos": 5.799147008508574,
+                "elbow_flex.pos": 3.8299109878422466,
+                "wrist_flex.pos": 2.5167634025589822,
+                "wrist_roll.pos": 2.0323046243030904,
+                "gripper.pos": 4.05112575048157
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 7.989406394958495,
+                "shoulder_lift.pos": 13.945984363555905,
+                "elbow_flex.pos": 8.421036624908446,
+                "wrist_flex.pos": 5.077293968200683,
+                "wrist_roll.pos": 4.446562910079954,
+                "gripper.pos": 12.167441844940178
+              },
+              "gripper_mae": 1.9196386618986605,
+              "opening_action_pairs": 88,
+              "opening_gripper_mae": 5.8002924837849354,
+              "opening_gripper_signed_error": -2.3875155692750756,
+              "batch_inference_seconds_mean": 1.11445732525317,
+              "batch_inference_seconds_p95": 1.1158292222535238,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/050000/seed_20260931_episode_47.npz"
+            },
+            {
+              "episode_id": 19,
+              "seed": 20260931,
+              "frames": 312,
+              "denoising_loss": 0.022529046421345227,
+              "valid_action_pairs": 2468,
+              "normalized_mae": 0.031426414471803096,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.9763918733963897,
+                "shoulder_lift.pos": 3.529960480082412,
+                "elbow_flex.pos": 2.6837388333325642,
+                "wrist_flex.pos": 2.081029323163643,
+                "wrist_roll.pos": 0.8209483047745023,
+                "gripper.pos": 1.5299099667338922
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.9723403112272884,
+                "shoulder_lift.pos": 6.059555826535132,
+                "elbow_flex.pos": 4.091067038547223,
+                "wrist_flex.pos": 3.024366158398762,
+                "wrist_roll.pos": 1.257698775360444,
+                "gripper.pos": 3.479463336418665
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 7.065161228179934,
+                "shoulder_lift.pos": 13.698862075805671,
+                "elbow_flex.pos": 9.056029129028321,
+                "wrist_flex.pos": 6.443454742431641,
+                "wrist_roll.pos": 3.016187191009522,
+                "gripper.pos": 10.077582597732547
+              },
+              "gripper_mae": 1.5299099667338922,
+              "opening_action_pairs": 80,
+              "opening_gripper_mae": 6.208930304646492,
+              "opening_gripper_signed_error": -3.9518144518136977,
+              "batch_inference_seconds_mean": 1.1157296494437525,
+              "batch_inference_seconds_p95": 1.1159660727716982,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/050000/seed_20260931_episode_19.npz"
+            },
+            {
+              "episode_id": 43,
+              "seed": 20260931,
+              "frames": 354,
+              "denoising_loss": 0.022402474483064677,
+              "valid_action_pairs": 2804,
+              "normalized_mae": 0.030866875766713313,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.0522848390861177,
+                "shoulder_lift.pos": 2.879572368063532,
+                "elbow_flex.pos": 3.2889373935068216,
+                "wrist_flex.pos": 1.0811740437179762,
+                "wrist_roll.pos": 1.0625026290664998,
+                "gripper.pos": 2.1226360270814615
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 1.6273557349191385,
+                "shoulder_lift.pos": 4.74471303017362,
+                "elbow_flex.pos": 4.2993841318221895,
+                "wrist_flex.pos": 2.0623020186285084,
+                "wrist_roll.pos": 1.4941932070970347,
+                "gripper.pos": 5.013634136540145
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 3.9195761203765853,
+                "shoulder_lift.pos": 10.995867919921874,
+                "elbow_flex.pos": 8.621355342864987,
+                "wrist_flex.pos": 4.519741821289061,
+                "wrist_roll.pos": 3.290762615203857,
+                "gripper.pos": 14.497528600692748
+              },
+              "gripper_mae": 2.1226360270814615,
+              "opening_action_pairs": 104,
+              "opening_gripper_mae": 7.556310078272452,
+              "opening_gripper_signed_error": -4.768737951150308,
+              "batch_inference_seconds_mean": 1.1146221459532777,
+              "batch_inference_seconds_p95": 1.1159389424137771,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/050000/seed_20260931_episode_43.npz"
+            }
+          ],
+          "overall": {
+            "frames": 1674,
+            "valid_action_pairs": 13252,
+            "normalized_mae": 0.032480799411418196,
+            "per_joint_mae": {
+              "shoulder_pan.pos": 1.7059909348541107,
+              "shoulder_lift.pos": 3.6702082408190115,
+              "elbow_flex.pos": 3.203978297782743,
+              "wrist_flex.pos": 1.465158859193055,
+              "wrist_roll.pos": 0.9877571201813822,
+              "gripper.pos": 1.8361924146435573
+            },
+            "per_joint_rmse": {
+              "shoulder_pan.pos": 2.6523008578911287,
+              "shoulder_lift.pos": 6.125162644328145,
+              "elbow_flex.pos": 4.741704402239746,
+              "wrist_flex.pos": 2.4320882198473313,
+              "wrist_roll.pos": 1.5281487980523434,
+              "gripper.pos": 4.1889084695814045
+            },
+            "per_joint_abs_error_p95": {
+              "shoulder_pan.pos": 6.042792844772338,
+              "shoulder_lift.pos": 14.087651252746575,
+              "elbow_flex.pos": 10.614673423767089,
+              "wrist_flex.pos": 5.509644699096678,
+              "wrist_roll.pos": 3.3198098659515374,
+              "gripper.pos": 12.205960607528686
+            },
+            "gripper_mae": 1.8361924146435573,
+            "opening_action_pairs": 464,
+            "opening_gripper_mae": 6.72268041197596,
+            "opening_gripper_signed_error": -4.478907781942137,
+            "denoising_loss": 0.022513249206936415,
+            "batch_inference_seconds_mean": 1.11516473046835,
+            "batch_inference_seconds_p95": 1.115922680357471
+          }
+        },
+        {
+          "seed": 20260932,
+          "episodes": [
+            {
+              "episode_id": 26,
+              "seed": 20260932,
+              "frames": 375,
+              "denoising_loss": 0.022178312291701634,
+              "valid_action_pairs": 2972,
+              "normalized_mae": 0.03542581271225058,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.5052296121179818,
+                "shoulder_lift.pos": 5.119607678352583,
+                "elbow_flex.pos": 4.067601322405753,
+                "wrist_flex.pos": 1.5373926060036085,
+                "wrist_roll.pos": 0.7097163662454803,
+                "gripper.pos": 2.138224362705309
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.4544313173707413,
+                "shoulder_lift.pos": 8.33947970019515,
+                "elbow_flex.pos": 6.288828862426403,
+                "wrist_flex.pos": 2.4358719297117686,
+                "wrist_roll.pos": 1.1267631344042992,
+                "gripper.pos": 4.611518872625191
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 6.072420382499693,
+                "shoulder_lift.pos": 19.891619491577146,
+                "elbow_flex.pos": 14.583805942535388,
+                "wrist_flex.pos": 5.759976959228514,
+                "wrist_roll.pos": 2.612300205230709,
+                "gripper.pos": 13.627621316909782
+              },
+              "gripper_mae": 2.138224362705309,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 7.674870063861211,
+              "opening_gripper_signed_error": -5.917142480611801,
+              "batch_inference_seconds_mean": 1.1156432400655716,
+              "batch_inference_seconds_p95": 1.1159726207610219,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/050000/seed_20260932_episode_26.npz"
+            },
+            {
+              "episode_id": 32,
+              "seed": 20260932,
+              "frames": 319,
+              "denoising_loss": 0.021059415273975614,
+              "valid_action_pairs": 2524,
+              "normalized_mae": 0.03227702631630865,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.6969479210025347,
+                "shoulder_lift.pos": 3.431481909957344,
+                "elbow_flex.pos": 3.2807582650103395,
+                "wrist_flex.pos": 1.119949741333298,
+                "wrist_roll.pos": 1.1204276122684147,
+                "gripper.pos": 1.8840221131069914
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.7530621951236114,
+                "shoulder_lift.pos": 5.136432528304684,
+                "elbow_flex.pos": 4.42958758057317,
+                "wrist_flex.pos": 1.8839522928680446,
+                "wrist_roll.pos": 1.5963554176748598,
+                "gripper.pos": 4.245767183322045
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 6.319688057899474,
+                "shoulder_lift.pos": 11.096482849121093,
+                "elbow_flex.pos": 9.128843688964842,
+                "wrist_flex.pos": 4.751877975463867,
+                "wrist_roll.pos": 3.401907348632812,
+                "gripper.pos": 12.667305707931517
+              },
+              "gripper_mae": 1.8840221131069914,
+              "opening_action_pairs": 96,
+              "opening_gripper_mae": 7.532355442643166,
+              "opening_gripper_signed_error": -4.666338428854942,
+              "batch_inference_seconds_mean": 1.1156277591944672,
+              "batch_inference_seconds_p95": 1.1159688520943747,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/050000/seed_20260932_episode_32.npz"
+            },
+            {
+              "episode_id": 47,
+              "seed": 20260932,
+              "frames": 314,
+              "denoising_loss": 0.02551698020902599,
+              "valid_action_pairs": 2484,
+              "normalized_mae": 0.03531249168723591,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 2.389610208966882,
+                "shoulder_lift.pos": 3.7685118966560434,
+                "elbow_flex.pos": 2.541416249749357,
+                "wrist_flex.pos": 1.5504716329528514,
+                "wrist_roll.pos": 1.2723168428393379,
+                "gripper.pos": 1.8302874325890088
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 3.4103965015943647,
+                "shoulder_lift.pos": 5.778834987765974,
+                "elbow_flex.pos": 3.9323389617353115,
+                "wrist_flex.pos": 2.570990611314524,
+                "wrist_roll.pos": 2.0666130157215132,
+                "gripper.pos": 3.852673339665682
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 7.8766171932220415,
+                "shoulder_lift.pos": 13.288710117340077,
+                "elbow_flex.pos": 9.366399002075195,
+                "wrist_flex.pos": 5.770222473144529,
+                "wrist_roll.pos": 4.579005908966064,
+                "gripper.pos": 11.276344060897824
+              },
+              "gripper_mae": 1.8302874325890088,
+              "opening_action_pairs": 88,
+              "opening_gripper_mae": 5.827905741604892,
+              "opening_gripper_signed_error": -1.2981976812536067,
+              "batch_inference_seconds_mean": 1.1146112435264512,
+              "batch_inference_seconds_p95": 1.1159717377508058,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/050000/seed_20260932_episode_47.npz"
+            },
+            {
+              "episode_id": 19,
+              "seed": 20260932,
+              "frames": 312,
+              "denoising_loss": 0.02060182999747877,
+              "valid_action_pairs": 2468,
+              "normalized_mae": 0.03025153844238422,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.891385307441944,
+                "shoulder_lift.pos": 3.5763522562611625,
+                "elbow_flex.pos": 2.722710542851754,
+                "wrist_flex.pos": 2.172658175278328,
+                "wrist_roll.pos": 0.7907524147528304,
+                "gripper.pos": 1.3546545042066171
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 2.9418532325595033,
+                "shoulder_lift.pos": 6.171476443909954,
+                "elbow_flex.pos": 4.12757815002387,
+                "wrist_flex.pos": 3.134236303005926,
+                "wrist_roll.pos": 1.2020650954454766,
+                "gripper.pos": 3.351472228475458
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 7.002667427062989,
+                "shoulder_lift.pos": 13.995552682876593,
+                "elbow_flex.pos": 8.897988605499268,
+                "wrist_flex.pos": 6.35209846496582,
+                "wrist_roll.pos": 2.7620498657226564,
+                "gripper.pos": 9.843342447280895
+              },
+              "gripper_mae": 1.3546545042066171,
+              "opening_action_pairs": 80,
+              "opening_gripper_mae": 5.555452260375023,
+              "opening_gripper_signed_error": -2.2006546705961227,
+              "batch_inference_seconds_mean": 1.115760494608623,
+              "batch_inference_seconds_p95": 1.115951849287376,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/050000/seed_20260932_episode_19.npz"
+            },
+            {
+              "episode_id": 43,
+              "seed": 20260932,
+              "frames": 354,
+              "denoising_loss": 0.02100808083179728,
+              "valid_action_pairs": 2804,
+              "normalized_mae": 0.030090143366546043,
+              "per_joint_mae": {
+                "shoulder_pan.pos": 1.2525634913839474,
+                "shoulder_lift.pos": 3.119126820912885,
+                "elbow_flex.pos": 3.211585124085701,
+                "wrist_flex.pos": 1.1954429588372288,
+                "wrist_roll.pos": 1.0201210084553283,
+                "gripper.pos": 1.8585482509687181
+              },
+              "per_joint_rmse": {
+                "shoulder_pan.pos": 1.9769670799724348,
+                "shoulder_lift.pos": 4.949784386667687,
+                "elbow_flex.pos": 4.148944831307929,
+                "wrist_flex.pos": 2.2921949960301125,
+                "wrist_roll.pos": 1.4849388803105124,
+                "gripper.pos": 4.5472377426240955
+              },
+              "per_joint_abs_error_p95": {
+                "shoulder_pan.pos": 4.518510150909422,
+                "shoulder_lift.pos": 11.645175266265866,
+                "elbow_flex.pos": 8.465240430831903,
+                "wrist_flex.pos": 5.606698417663573,
+                "wrist_roll.pos": 3.377465820312499,
+                "gripper.pos": 12.689977121353142
+              },
+              "gripper_mae": 1.8585482509687181,
+              "opening_action_pairs": 104,
+              "opening_gripper_mae": 6.331309469846579,
+              "opening_gripper_signed_error": -4.035625691597279,
+              "batch_inference_seconds_mean": 1.1146602698291341,
+              "batch_inference_seconds_p95": 1.1159623267129064,
+              "raw_predictions": "outputs/train/dp_v1_0/reports/validation_30k_40k_50k_20261005/raw/050000/seed_20260932_episode_43.npz"
+            }
+          ],
+          "overall": {
+            "frames": 1674,
+            "valid_action_pairs": 13252,
+            "normalized_mae": 0.0327122334764462,
+            "per_joint_mae": {
+              "shoulder_pan.pos": 1.7259702450578087,
+              "shoulder_lift.pos": 3.8341372537263885,
+              "elbow_flex.pos": 3.200072235371856,
+              "wrist_flex.pos": 1.506293234348729,
+              "wrist_roll.pos": 0.9741674946256178,
+              "gripper.pos": 1.8269819811418306
+            },
+            "per_joint_rmse": {
+              "shoulder_pan.pos": 2.722774003240695,
+              "shoulder_lift.pos": 6.257715104047119,
+              "elbow_flex.pos": 4.724447279084562,
+              "wrist_flex.pos": 2.4873476376954327,
+              "wrist_roll.pos": 1.518655182864843,
+              "gripper.pos": 4.17755021404438
+            },
+            "per_joint_abs_error_p95": {
+              "shoulder_pan.pos": 6.292447638511656,
+              "shoulder_lift.pos": 14.399951362609848,
+              "elbow_flex.pos": 10.237914180755606,
+              "wrist_flex.pos": 5.640148544311509,
+              "wrist_roll.pos": 3.3459392547607414,
+              "gripper.pos": 12.218333435058591
+            },
+            "gripper_mae": 1.8269819811418306,
+            "opening_action_pairs": 464,
+            "opening_gripper_mae": 6.628538188749347,
+            "opening_gripper_signed_error": -3.7198556224847663,
+            "denoising_loss": 0.022050050144020374,
+            "batch_inference_seconds_mean": 1.1152567005875162,
+            "batch_inference_seconds_p95": 1.1159672311041504
+          }
+        }
+      ]
+    }
+  ]
+}

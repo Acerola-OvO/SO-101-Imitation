@@ -1,0 +1,2 @@
+# Plotting dependency for ACT training reports; install into lerobot312.
+matplotlib==3.11.2

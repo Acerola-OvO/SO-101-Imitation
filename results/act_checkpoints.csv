@@ -1,0 +1,11 @@
+rank,step,train_loss,eval_loss,grad_norm,l1_loss,kld_loss,checkpoint
+1,45000,0.066,0.2738,8.474,0.063,0.0,outputs/train/drawer_edge50_act_clean_chunk100_action100_fresh_50k_20261002/checkpoints/045000/pretrained_model
+2,50000,0.063,0.2757,8.389,0.06,0.0,outputs/train/drawer_edge50_act_clean_chunk100_action100_fresh_50k_20261002/checkpoints/050000/pretrained_model
+3,15000,0.145,0.2766,14.738,0.121,0.002,outputs/train/drawer_edge50_act_clean_chunk100_action100_fresh_50k_20261002/checkpoints/015000/pretrained_model
+4,35000,0.077,0.2777,9.615,0.072,0.001,outputs/train/drawer_edge50_act_clean_chunk100_action100_fresh_50k_20261002/checkpoints/035000/pretrained_model
+5,20000,0.114,0.2785,12.69,0.101,0.001,outputs/train/drawer_edge50_act_clean_chunk100_action100_fresh_50k_20261002/checkpoints/020000/pretrained_model
+6,40000,0.071,0.2788,8.685,0.067,0.0,outputs/train/drawer_edge50_act_clean_chunk100_action100_fresh_50k_20261002/checkpoints/040000/pretrained_model
+7,25000,0.098,0.2823,11.088,0.089,0.001,outputs/train/drawer_edge50_act_clean_chunk100_action100_fresh_50k_20261002/checkpoints/025000/pretrained_model
+8,10000,0.199,0.2837,17.599,0.152,0.005,outputs/train/drawer_edge50_act_clean_chunk100_action100_fresh_50k_20261002/checkpoints/010000/pretrained_model
+9,30000,0.085,0.2902,9.918,0.078,0.001,outputs/train/drawer_edge50_act_clean_chunk100_action100_fresh_50k_20261002/checkpoints/030000/pretrained_model
+10,5000,0.401,0.2977,28.395,0.222,0.018,outputs/train/drawer_edge50_act_clean_chunk100_action100_fresh_50k_20261002/checkpoints/005000/pretrained_model

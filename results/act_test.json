@@ -1,0 +1,127 @@
+{
+  "checkpoint": "outputs/train/drawer_edge50_act_clean_chunk100_action100_fresh_50k_20261002/checkpoints/045000/pretrained_model",
+  "run_dir": "outputs/train/drawer_edge50_act_clean_chunk100_action100_fresh_50k_20261002",
+  "device": "cuda",
+  "batch_size": 8,
+  "test_episode_ids": [
+    14,
+    46,
+    40,
+    25,
+    29
+  ],
+  "policy_config": {
+    "n_obs_steps": 1,
+    "input_features": {
+      "observation.state": {
+        "type": "STATE",
+        "shape": [
+          6
+        ]
+      },
+      "observation.images.wrist": {
+        "type": "VISUAL",
+        "shape": [
+          3,
+          480,
+          640
+        ]
+      },
+      "observation.images.top": {
+        "type": "VISUAL",
+        "shape": [
+          3,
+          480,
+          640
+        ]
+      }
+    },
+    "output_features": {
+      "action": {
+        "type": "ACTION",
+        "shape": [
+          6
+        ]
+      }
+    },
+    "device": "cuda",
+    "use_amp": false,
+    "use_peft": false,
+    "push_to_hub": false,
+    "repo_id": null,
+    "private": null,
+    "tags": null,
+    "license": null,
+    "pretrained_path": null,
+    "pretrained_revision": null,
+    "chunk_size": 100,
+    "n_action_steps": 100,
+    "normalization_mapping": {
+      "VISUAL": "MEAN_STD",
+      "STATE": "MEAN_STD",
+      "ACTION": "MEAN_STD"
+    },
+    "vision_backbone": "resnet18",
+    "pretrained_backbone_weights": "ResNet18_Weights.IMAGENET1K_V1",
+    "replace_final_stride_with_dilation": 0,
+    "pre_norm": false,
+    "dim_model": 512,
+    "n_heads": 8,
+    "dim_feedforward": 3200,
+    "feedforward_activation": "relu",
+    "n_encoder_layers": 4,
+    "n_decoder_layers": 1,
+    "use_vae": true,
+    "latent_dim": 32,
+    "n_vae_encoder_layers": 4,
+    "temporal_ensemble_coeff": null,
+    "dropout": 0.1,
+    "kl_weight": 10.0,
+    "optimizer_lr": 1e-05,
+    "optimizer_weight_decay": 0.0001,
+    "optimizer_lr_backbone": 1e-05
+  },
+  "overall": {
+    "samples": 1612,
+    "total_loss": 0.2537245308291675,
+    "l1_loss": 0.2537245308291675,
+    "kld_loss": 0.0
+  },
+  "episodes": [
+    {
+      "episode_id": 14,
+      "samples": 300,
+      "total_loss": 0.28128205517927807,
+      "l1_loss": 0.28128205517927807,
+      "kld_loss": 0.0
+    },
+    {
+      "episode_id": 46,
+      "samples": 313,
+      "total_loss": 0.21490874305700722,
+      "l1_loss": 0.21490874305700722,
+      "kld_loss": 0.0
+    },
+    {
+      "episode_id": 40,
+      "samples": 320,
+      "total_loss": 0.34020030237734317,
+      "l1_loss": 0.34020030237734317,
+      "kld_loss": 0.0
+    },
+    {
+      "episode_id": 25,
+      "samples": 347,
+      "total_loss": 0.21842313134876384,
+      "l1_loss": 0.21842313134876384,
+      "kld_loss": 0.0
+    },
+    {
+      "episode_id": 29,
+      "samples": 332,
+      "total_loss": 0.21896375670849558,
+      "l1_loss": 0.21896375670849558,
+      "kld_loss": 0.0
+    }
+  ]
+}
