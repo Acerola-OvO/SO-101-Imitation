@@ -2,29 +2,33 @@
 
 English | [中文](README_zh.md) | [日本語](README_ja.md)
 
-![](media/robot_run.jpg)
+![A demonstration: fetching a box from a drawer](media/preview.webp)
 
 Imitation learning on an SO-101 arm, end to end: recording demonstrations, cleaning the data, training three policies, offline evaluation and running on the real robot. Built on [LeRobot](https://github.com/huggingface/lerobot) 0.6.1. Web page: [acerola-ovo.github.io/SO-101-Imitation/](https://acerola-ovo.github.io/SO-101-Imitation/) (English, Chinese, Japanese).
 
-The task is to approach the edge of a drawer, grasp it, release it and return to the start. The policies see a top camera, a wrist camera and the joint positions.
+## Fetching from a drawer
 
-## On the real robot
+The target task has five moves in a row: grasp the drawer edge → open the drawer → take out a small box → close the drawer → put the box in a given place. It is the longest and hardest of the three tasks, 18 to 25 seconds each time.
 
-ACT policy, October 16, 2026, at most 20 seconds per run.
+50 demonstrations were recorded on the real robot, and a first ACT model was trained on them for 10,000 steps. The picture above is one of the demonstrations, with a person moving the leader arm. The policies see a top camera, a wrist camera and the joint positions.
+
+## Three tasks, from easy to hard
+
+| Task | Date | Demonstrations | Length | Dataset |
+|---|:---:|:---:|:---:|---|
+| Moving a small box | 2026-09-07 | 20 | 4.8 min | [so101_glue_transfer_return_20ep_v1](https://huggingface.co/datasets/Acerola0v0/so101_glue_transfer_return_20ep_v1) |
+| Grasping the drawer edge | 2026-09-30 | 50 | 12.9 min, 9.1 min after cleaning | [la-chouti-uncleaned](https://huggingface.co/datasets/Acerola0v0/la-chouti-uncleaned), [la-chouti-cleaned](https://huggingface.co/datasets/Acerola0v0/la-chouti-cleaned) |
+| **Fetching from a drawer** | 2026-09-28 | 50 | 18.2 min | not public |
+
+## On the real robot: grasping the drawer edge
+
+The first move of the drawer task: approach the edge, grasp it, release it and return to the start. ACT policy, October 16, 2026, at most 20 seconds per run.
 
 | Runs started | Completed | Grasped at the first try | Grasped after one retry | Recorded again | Mean recording |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | 36 | 30 | 25 | 5 | 6 | 12.8 s |
 
 The operator judged success. The 6 runs that were recorded again include failures and their reasons were not fully logged, so this is not a formal success rate. Every run: [`results/act_robot_runs.csv`](results/act_robot_runs.csv). Videos: [so101-eval-v1](https://huggingface.co/datasets/Acerola0v0/so101-eval-v1).
-
-## Data
-
-| Task | Date | Demonstrations | Length | Dataset |
-|---|:---:|:---:|:---:|---|
-| Moving a small box | 2026-09-07 | 20 | 4.8 min | [so101_glue_transfer_return_20ep_v1](https://huggingface.co/datasets/Acerola0v0/so101_glue_transfer_return_20ep_v1) |
-| Taking a box out of a drawer | 2026-09-28 | 50 | 18.2 min | not public |
-| Grasping the drawer edge | 2026-09-30 | 50 | 12.9 min, 9.1 min after cleaning | [la-chouti-uncleaned](https://huggingface.co/datasets/Acerola0v0/la-chouti-uncleaned), [la-chouti-cleaned](https://huggingface.co/datasets/Acerola0v0/la-chouti-cleaned) |
 
 ## Three policies
 
@@ -52,7 +56,8 @@ python scripts/run_tests.py
 Needs Linux and an NVIDIA graphics card. Datasets go in `outputs/datasets/`; the folder names are at the top of each script. One entry per policy; each checks the data before training.
 
 ```bash
-bash scripts/training/train_drawer_edge50_act.sh --experiment=50k
+bash scripts/training/train_drawer50_baseline.sh act                # fetching from a drawer
+bash scripts/training/train_drawer_edge50_act.sh --experiment=50k  # drawer edge
 bash scripts/training/train_drawer_edge50_dp.sh
 bash scripts/training/train_drawer_edge50_smolvla.sh
 ```

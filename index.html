@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SO-101 Imitation</title>
-<meta name="description" content="Imitation learning on an SO-101 arm: collecting demonstrations, cleaning the data, training and evaluating three policies, and tests on the real robot." data-t-content="page_about">
+<meta name="description" content="Imitation learning on an SO-101 arm, aimed at fetching a box from a drawer: collecting demonstrations, cleaning the data, training and evaluating three policies, and tests on the real robot." data-t-content="page_about">
 <meta property="og:title" content="SO-101 Imitation">
-<meta property="og:description" content="Imitation learning on an SO-101 arm: collecting demonstrations, cleaning the data, training and evaluating three policies, and tests on the real robot.">
+<meta property="og:description" content="Imitation learning on an SO-101 arm, aimed at fetching a box from a drawer: collecting demonstrations, cleaning the data, training and evaluating three policies, and tests on the real robot.">
 <meta property="og:image" content="https://acerola-ovo.github.io/SO-101-Imitation/media/drawer_full.jpg">
 <meta property="og:url" content="https://acerola-ovo.github.io/SO-101-Imitation/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Cpath d='M8 24h8M12 24V14l8-5 4 5' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -25,21 +25,21 @@
 </div></nav>
 
 <header class="hero app" id="home">
-  <div class="see window"><video src="media/robot_run.mp4" poster="media/robot_run.jpg" autoplay muted loop playsinline data-t-aria-label="home_label"></video></div>
+  <div class="see window"><video src="media/drawer_full.mp4" poster="media/drawer_full.jpg" autoplay muted loop playsinline data-t-aria-label="home_label"></video></div>
   <div class="words inside">
     <p class="over" data-t="home_p"></p>
     <h1>SO-101<br>Imitation</h1>
     <h2 data-t="home_h2"></h2>
     <p class="say" data-t="home_p2"></p>
-    <p class="links"><a href="#robot" data-t="home_a"></a><a class="thin" href="#data" data-t="home_a2"></a><a class="thin" href="#start" data-t="home_a3"></a></p>
+    <p class="links"><a href="#drawer" data-t="drawer_nav"></a><a class="thin" href="#data" data-t="home_a2"></a><a class="thin" href="#robot" data-t="home_a"></a></p>
   </div>
 </header>
 
 <div class="says"><div class="inside">
   <p data-t="says_p"></p>
   <dl>
-    <div><dt>30<i> / 36</i></dt><dd data-t="says_dd"></dd></div>
-    <div><dt>12.8<i> s</i></dt><dd data-t="says_dd2"></dd></div>
+    <div><dt>5</dt><dd data-t="says_dd"></dd></div>
+    <div><dt>50</dt><dd data-t="says_dd2"></dd></div>
   </dl>
 </div></div>
 <div class="facts inside">
@@ -50,8 +50,47 @@
 
 <main id="page">
 
+<section id="drawer" data-nav="drawer_nav"><div class="beside">
+  <header><p class="no"><b>01</b><i></i><span data-t="drawer_nav"></span></p><h2 data-t="drawer_h2"></h2></header>
+  <div class="main"><p class="lede" data-t="drawer_p"></p></div>
+</div>
+  <div class="act"><div class="stage">
+    <figure class="big"><video src="media/drawer_full.mp4" poster="media/drawer_full.jpg" muted loop playsinline preload="none" data-play></video><figcaption data-t="robot_figcaption"></figcaption></figure>
+    <ol class="moves5">
+    <li><button type="button" data-from="2.8" aria-pressed="true"><b>1</b><span data-t="drawer_step1"></span></button></li>
+    <li><button type="button" data-from="7" aria-pressed="false"><b>2</b><span data-t="drawer_step2"></span></button></li>
+    <li><button type="button" data-from="8.4" aria-pressed="false"><b>3</b><span data-t="drawer_step3"></span></button></li>
+    <li><button type="button" data-from="12.5" aria-pressed="false"><b>4</b><span data-t="drawer_step4"></span></button></li>
+    <li><button type="button" data-from="14.4" aria-pressed="false"><b>5</b><span data-t="drawer_step5"></span></button></li>
+    </ol>
+    <figure class="small"><video src="media/drawer_wrist.mp4" poster="media/drawer_wrist.jpg" muted loop playsinline preload="none" data-play></video><figcaption data-t="robot_figcaption2"></figcaption></figure>
+  </div></div>
+  <div class="beside sub"><header><h3 data-t="drawer_h3"></h3><p class="focus"><b data-t="data_b2"></b><span data-t="data_span2"></span></p></header><div class="main">
+    <p data-t="drawer_p2"></p></div></div>
+</section>
+
+<section id="data" data-nav="data_nav"><div class="beside">
+  <header><p class="no"><b>02</b><i></i><span data-t="data_nav"></span></p><h2 data-t="data_h2"></h2></header>
+  <div class="main"><p class="lede" style="margin-bottom:2rem" data-t="data_p"></p>
+    <table class="tasks">
+      <thead><tr><th data-t="data_th"></th><th data-t="data_th2"></th><th data-t="data_th3"></th><th data-t="data_th4"></th></tr></thead>
+      <tbody>
+        <tr><th><b>1</b><span data-t="data_h3"></span></th><td data-t="data_td"></td><td data-t="data_b"></td><td data-t="data_td2"></td></tr>
+        <tr><th><b>2</b><span data-t="data_h33"></span></th><td data-t="data_td3"></td><td data-t="data_b2"></td><td data-t="data_td4"></td></tr>
+        <tr class="top"><th><b>3</b><span data-t="data_h32"></span></th><td data-t="data_td5"></td><td data-t="data_b2"></td><td data-t="data_td6"></td></tr>
+      </tbody>
+    </table></div>
+</div>
+  <div class="beside sub"><header><h3 data-t="data_h3"></h3><p class="focus"><b data-t="data_b"></b><span data-t="data_span"></span></p></header><div class="main">
+    <video src="media/box_transfer.mp4" poster="media/box_transfer.jpg" muted loop playsinline preload="none" data-play></video>
+    <p data-t="data_p2"></p></div></div>
+  <div class="beside sub"><header><h3 data-t="data_h33"></h3><p class="focus"><b data-t="data_b2"></b><span data-t="data_span3"></span></p></header><div class="main">
+    <video src="media/drawer_edge.mp4" poster="media/drawer_edge.jpg" muted loop playsinline preload="none" data-play></video>
+    <p data-t="data_p4"></p></div></div>
+</section>
+
 <section id="robot" data-nav="home_a"><div class="beside">
-  <header><p class="no"><b>01</b><i></i><span data-t="home_a"></span></p><h2 data-t="robot_h2"></h2></header>
+  <header><p class="no"><b>03</b><i></i><span data-t="home_a"></span></p><h2 data-t="robot_h2"></h2></header>
   <div class="main"><p class="lede" data-t="robot_p"></p>
     <dl class="bars" style="margin-top:1.9rem">
       <div><dt data-t="robot_dt"></dt><dd data-t="robot_dd"></dd></div>
@@ -68,23 +107,8 @@
     <p data-t="robot_p3"></p></div></div>
 </section>
 
-<section id="data" data-nav="data_nav"><div class="beside">
-  <header><p class="no"><b>02</b><i></i><span data-t="data_nav"></span></p><h2 data-t="data_h2"></h2></header>
-  <div class="main"><p class="lede" data-t="data_p"></p></div>
-</div>
-  <div class="beside sub"><header><h3 data-t="data_h3"></h3><p class="focus"><b data-t="data_b"></b><span data-t="data_span"></span></p></header><div class="main">
-    <video src="media/box_transfer.mp4" poster="media/box_transfer.jpg" muted loop playsinline preload="none" data-play></video>
-    <p data-t="data_p2"></p></div></div>
-  <div class="beside sub"><header><h3 data-t="data_h32"></h3><p class="focus"><b data-t="data_b2"></b><span data-t="data_span2"></span></p></header><div class="main">
-    <video src="media/drawer_full.mp4" poster="media/drawer_full.jpg" muted loop playsinline preload="none" data-play></video>
-    <p data-t="data_p3"></p></div></div>
-  <div class="beside sub"><header><h3 data-t="data_h33"></h3><p class="focus"><b data-t="data_b2"></b><span data-t="data_span3"></span></p></header><div class="main">
-    <video src="media/drawer_edge.mp4" poster="media/drawer_edge.jpg" muted loop playsinline preload="none" data-play></video>
-    <p data-t="data_p4"></p></div></div>
-</section>
-
 <section id="policies" data-nav="policies_nav"><div class="beside">
-  <header><p class="no"><b>03</b><i></i><span data-t="policies_nav"></span></p><h2 data-t="policies_h2"></h2></header>
+  <header><p class="no"><b>04</b><i></i><span data-t="policies_nav"></span></p><h2 data-t="policies_h2"></h2></header>
   <div class="main"><p class="lede" style="margin-bottom:2rem" data-t="policies_p"></p>
     <table class="three">
       <thead><tr><th></th><th>ACT</th><th>Diffusion Policy</th><th>SmolVLA</th></tr></thead>
@@ -111,7 +135,7 @@
 </section>
 
 <section id="start" data-nav="home_a3"><div class="beside">
-  <header><p class="no"><b>04</b><i></i><span data-t="home_a3"></span></p><h2 data-t="home_a3"></h2></header>
+  <header><p class="no"><b>05</b><i></i><span data-t="home_a3"></span></p><h2 data-t="home_a3"></h2></header>
   <div class="main">
     <h3 data-t="start_h3"></h3>
 <pre>pip install -r requirements-test.txt
@@ -141,7 +165,14 @@ const $$ = (s, e = document) => [...e.querySelectorAll(s)], calm = matchMedia("(
 // clips run only while they are in view, the two pictures of one run together
 if (calm) $$("video").forEach(v => { v.autoplay = false; v.pause(); v.controls = true; });
 else { const eye = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => isIntersecting ? v.play().catch(() => {}) : v.pause()), { rootMargin: "80px" }); $$("[data-play]").forEach(v => eye.observe(v)); }
-const [upper, wrist] = $$(".clips video"); upper.addEventListener("timeupdate", () => { if (Math.abs(upper.currentTime - wrist.currentTime) > .12) wrist.currentTime = upper.currentTime; });
+const pair = ([a, b]) => a.addEventListener("timeupdate", () => { if (Math.abs(a.currentTime - b.currentTime) > .12) b.currentTime = a.currentTime; });
+pair($$(".clips video")); pair($$(".stage video"));
+
+// the five moves of the drawer: the one that is seen is marked, a click goes to it
+const long = document.querySelector(".stage video"), moves = $$(".moves5 button"), from = moves.map(b => +b.dataset.from);
+const mark = s => moves.forEach((b, i) => b.setAttribute("aria-pressed", i === Math.max(0, from.findLastIndex(x => s >= x - .05))));
+long.addEventListener("timeupdate", () => mark(long.currentTime));
+moves.forEach((b, i) => { b.onclick = () => { mark(from[i]); const go = () => { long.currentTime = from[i]; }; if (long.readyState) go(); else { long.addEventListener("loadedmetadata", go, { once: true }); long.load(); } if (!calm) long.play().catch(() => {}); }; });
 
 // the bar on top, and what comes into sight rises a little
 const all = $$("[data-nav]"), bar = document.querySelector("#top .parts");
